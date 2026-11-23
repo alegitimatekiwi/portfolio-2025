@@ -12,7 +12,6 @@ import SCUContentProject from "./SCUContentProject";
 import TShirtProject from "./TShirtProject";      
 import TeamLinkProject from "./TeamLinkProject"; 
 import CrocsProject from "./CrocsProject";
-import NetworkBackground from "./NetworkBackground";
 
 /* =============================================================================
   FLIP LINK COMPONENT
@@ -506,8 +505,6 @@ function Home() {
 
   return (
     <div className="relative min-h-screen bg-zinc-950 text-white selection:bg-lime-400 selection:text-black md:cursor-none cursor-auto overflow-x-hidden w-full">
-
-      <NetworkBackground />
 
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap');
