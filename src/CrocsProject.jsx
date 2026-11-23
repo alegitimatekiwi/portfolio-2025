@@ -1,10 +1,11 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, TrendingUp, ShoppingBag, Globe } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import useGoBack from './useGoBack';
 
 export default function CrocsProject() {
-  const navigate = useNavigate();
+  const goBack = useGoBack();
   
   // Force scroll to top on load
   useEffect(() => {
@@ -16,7 +17,7 @@ export default function CrocsProject() {
       
       {/* TOP NAV: Back Button (History) */}
       <button 
-        onClick={() => navigate(-1)} 
+        onClick={() => goBack()} 
         className="inline-flex items-center gap-2 text-zinc-400 hover:text-lime-400 mb-12 uppercase tracking-widest text-xs md:text-sm font-bold transition-colors bg-transparent border-none cursor-pointer p-0"
       >
         <ArrowLeft size={16} /> Back
@@ -104,7 +105,7 @@ export default function CrocsProject() {
             
             {/* GO BACK (Bottom Left) */}
             <button 
-                onClick={() => navigate(-1)} 
+                onClick={() => goBack()} 
                 className="group flex items-center gap-4 text-zinc-400 hover:text-white transition-colors cursor-pointer bg-transparent border-none text-left"
             >
                 <div className="p-3 rounded-full border border-zinc-800 group-hover:border-lime-400 group-hover:bg-lime-400 group-hover:text-black transition-all">

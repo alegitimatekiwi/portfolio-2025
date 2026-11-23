@@ -4,10 +4,11 @@ import {
   ArrowLeft, ArrowRight, FileVideo, Quote, ExternalLink, Globe, 
   HeartHandshake, Brain, Database, FileSpreadsheet, Users, Lightbulb, Presentation, FileText, Table, SearchCheck
 } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import useGoBack from './useGoBack';
 
 export default function HipocampusProject() {
-  const navigate = useNavigate();
+  const goBack = useGoBack();
 
   // --- CURSOR LOGIC ---
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -78,7 +79,7 @@ export default function HipocampusProject() {
 
       {/* TOP NAV */}
       <button 
-        onClick={() => navigate(-1)} 
+        onClick={() => goBack()} 
         className="inline-flex items-center gap-2 text-zinc-400 hover:text-lime-400 mb-12 uppercase tracking-widest text-xs md:text-sm font-bold transition-colors bg-transparent border-none cursor-pointer p-0"
       >
         <ArrowLeft size={16} /> Back
@@ -431,7 +432,7 @@ export default function HipocampusProject() {
             
             {/* LEFT: Go Back */}
             <button 
-                onClick={() => navigate(-1)} 
+                onClick={() => goBack()} 
                 className="group flex items-center gap-2 text-zinc-400 hover:text-white transition-colors cursor-pointer bg-transparent border-none text-left w-auto"
             >
                 <div className="p-2 md:p-3 rounded-full border border-zinc-800 group-hover:border-lime-400 group-hover:bg-lime-400 group-hover:text-black transition-all shrink-0">

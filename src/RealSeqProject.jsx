@@ -6,10 +6,11 @@ import {
   Instagram, ClipboardList, BrainCircuit, LineChart, MessageSquare, 
   TrendingUp, MousePointerClick, Eye
 } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import useGoBack from './useGoBack';
 
 export default function RealSeqProject() {
-  const navigate = useNavigate();
+  const goBack = useGoBack();
   
   // --- CURSOR LOGIC ---
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -80,7 +81,7 @@ export default function RealSeqProject() {
 
       {/* TOP NAV */}
       <button 
-        onClick={() => navigate(-1)} 
+        onClick={() => goBack()} 
         className="inline-flex items-center gap-2 text-zinc-400 hover:text-lime-400 mb-12 uppercase tracking-widest text-xs md:text-sm font-bold transition-colors bg-transparent border-none cursor-pointer p-0"
       >
         <ArrowLeft size={16} /> Back
