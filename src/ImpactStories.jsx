@@ -33,7 +33,7 @@ const impact = [
     title: "One view of how a sales engineering team is doing",
     text: [
       "At Everpure, the numbers my manager needed lived in different systems and didn't always agree. I interviewed the people behind them, worked out which definitions to trust, and turned my manager's vision into four main dashboards over 120+ rounds of feedback.",
-      "My favorite part was talking with an engineer about why the numbers didn't match. We worked through their workflow and how the data gets tracked until we could see why things were the way they were.",
+      "My favorite part was talking to different engineers and seeing how each of them works. The ASEs I talked to were across different regions and stages of life, so hearing their different approaches, and the different challenges they run into, was really refreshing and fascinating to me.",
       "The dashboards are internal, so I can't show them here, but I'm happy to talk through how I built them.",
     ],
     list: [

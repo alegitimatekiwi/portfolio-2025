@@ -40,8 +40,8 @@ const SectionHeading = ({ label, children }) => (
   </motion.div>
 );
 
-const Divider = () => (
-  <div aria-hidden="true" className="px-6 pb-8 pt-14 md:pb-10 md:pt-20">
+const Divider = ({ space = "pt-14 md:pt-20" }) => (
+  <div aria-hidden="true" className={`px-6 pb-8 md:pb-10 ${space}`}>
     <div className="mx-auto max-w-7xl"><div className="h-1 w-16 rounded-full bg-lime-400" /></div>
   </div>
 );
@@ -197,25 +197,31 @@ function Home() {
                             <Subtitle>Relevant Coursework</Subtitle>
                             <div className="text-zinc-400 text-sm space-y-4">
                                 <div>
-                                    <p className="text-white font-medium italic text-sm mb-1">Data Architecture & Informatics</p>
+                                    <p className="text-white font-medium italic text-sm mb-1">Data &amp; analytics</p>
                                     <ul className="space-y-1 list-none">
-                                        <li>Database Management Systems (OMIS 105)</li>
-                                        <li>Accounting Data Analysis (ACTG 120)</li>
-                                        <li>Applied Econometrics (ECON 173)</li>
+                                        <li>Data Science with Python (OMIS&nbsp;114)</li>
+                                        <li>Database Management Systems (OMIS&nbsp;105)</li>
+                                        <li>Systems Analysis and Design (OMIS&nbsp;106)</li>
+                                        <li>Financial Information Systems (ACTG&nbsp;155, winter&nbsp;2027)</li>
+                                        <li>Accounting Data Analysis and Visualization (ACTG&nbsp;120)</li>
                                     </ul>
                                 </div>
                                 <div>
-                                    <p className="text-white font-medium italic text-sm mb-1">Financial Rigor & Modeling</p>
+                                    <p className="text-white font-medium italic text-sm mb-1">Economics &amp; research</p>
                                     <ul className="space-y-1 list-none">
-                                        <li>Intermediate Financial Accounting (ACTG 130)</li>
-                                        <li>Financial Management (FNCE 121S)</li>
+                                        <li>Applied Econometrics (ECON&nbsp;173)</li>
+                                        <li>Data Wrangling and Visualization (ECON&nbsp;43)</li>
+                                        <li>Santa Clara Urban Issues Research Lab (ECON&nbsp;192)</li>
                                     </ul>
                                 </div>
                                 <div>
-                                    <p className="text-white font-medium italic text-sm mb-1">Strategic Ventures & Research</p>
+                                    <p className="text-white font-medium italic text-sm mb-1">Accounting &amp; business</p>
                                     <ul className="space-y-1 list-none">
-                                        <li>Venture Capitalist Essentials (MGMT 167)</li>
-                                        <li>Santa Clara Urban Issues Research Lab (ECON 192)</li>
+                                        <li>Intermediate Financial Accounting I &amp; II (ACTG&nbsp;130,&nbsp;131)</li>
+                                        <li>Advanced Financial Accounting (ACTG&nbsp;132)</li>
+                                        <li>Auditing (ACTG&nbsp;135)</li>
+                                        <li>Financial Management (FNCE&nbsp;121S)</li>
+                                        <li>Venture Capitalist Essentials (MGMT&nbsp;167)</li>
                                     </ul>
                                 </div>
                             </div>
@@ -263,7 +269,7 @@ function Home() {
         </div>
       </section>
 
-      <Divider />
+      <Divider space="pt-28 md:pt-44" />
 
      {/* CONTACT SECTION */}
       <section id="contact" className="scroll-mt-28 relative z-10 px-6 pb-24">

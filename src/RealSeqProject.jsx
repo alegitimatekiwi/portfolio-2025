@@ -7,10 +7,9 @@ import {
   TrendingUp, MousePointerClick, Eye
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import useGoBack from './useGoBack';
+import BackButton from "./BackButton";
 
 export default function RealSeqProject() {
-  const goBack = useGoBack();
   
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -44,12 +43,7 @@ export default function RealSeqProject() {
     <div className="min-h-screen bg-zinc-950 text-white p-6 md:p-12 overflow-x-hidden">
       
       {/* TOP NAV */}
-      <button 
-        onClick={() => goBack()} 
-        className="inline-flex items-center gap-2 text-zinc-400 hover:text-lime-400 mb-12 uppercase tracking-widest text-xs md:text-sm font-bold transition-colors bg-transparent border-none cursor-pointer p-0"
-      >
-        <ArrowLeft size={16} /> Back
-      </button>
+      <BackButton />
 
       {/* HEADER */}
       <motion.div 

@@ -1,448 +1,301 @@
-import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { 
-  ArrowLeft, ArrowRight, FileVideo, Quote, ExternalLink, Globe, 
-  HeartHandshake, Brain, Database, FileSpreadsheet, Users, Lightbulb, Presentation, FileText, Table, SearchCheck
-} from 'lucide-react';
-import { Link } from 'react-router-dom';
-import useGoBack from './useGoBack';
+import { useEffect, useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import BackButton from "./BackButton";
+
+/* =============================================================================
+  HIPOCAMPUS INTERNSHIP
+  Same layout and fonts as the Everpure page, with Hipocampus's lavender as the
+  accent. The arch, sun and purple stripe come from the painted walls outside their
+  centers. Never add children's names, records or photos that show their faces.
+  =============================================================================
+*/
+const oswald = { fontFamily: "'Oswald', sans-serif" };
+const grotesk = { fontFamily: "'Space Grotesk', sans-serif" };
+
+const numbers = [
+  { value: "1,610", label: "evaluations cleaned" },
+  { value: "7", label: "years of attendance files" },
+  { value: "5", label: "areas of development" },
+  { value: "10+", label: "research papers" },
+];
+
+// Children who started below the standard for their age, from the 2024-25 impact report (rounded).
+const progress = [
+  { area: "Gross motor", reached: 69, improved: 25, same: 6 },
+  { area: "Social", reached: 61, improved: 29, same: 10 },
+  { area: "Knowledge", reached: 58, improved: 31, same: 11 },
+  { area: "Fine motor", reached: 54, improved: 31, same: 15 },
+  { area: "Language", reached: 53, improved: 34, same: 13 },
+];
+const levels = [
+  { key: "reached", label: "Reached the standard", bar: "bg-[#b4b1d6] text-zinc-950" },
+  { key: "improved", label: "Improved", bar: "bg-[#655e9f] text-white" },
+  { key: "same", label: "No change", bar: "bg-zinc-700 text-white" },
+];
+
+const prototype = [
+  { name: "Scan a QR code", text: "The child's details fill in on their own." },
+  { name: "Pick from a list", text: "Dropdowns by cohort and age group, so there's less typing." },
+  { name: "Use one ID", text: "Every child has their own ID, so nobody is counted twice." },
+  { name: "Work offline", text: "Educators can keep going without internet." },
+];
+
+// Where each part of the presentation starts, in seconds.
+const chapters = [
+  { at: 10, label: "What Hipocampus does, and why we made the impact report" },
+  { at: 140, label: "How educators evaluate a child" },
+  { at: 200, label: "How one child ends up in the data twice" },
+  { at: 230, label: "Fixing that with a QR code" },
+  { at: 279, label: "Organizing the data, and too many file versions" },
+  { at: 350, label: "Building the database" },
+  { at: 435, label: "What I’m proud of" },
+  { at: 649, label: "What I’d do differently" },
+];
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+// The yellow sun, half hidden behind the photo. It rises once when the page opens.
+const Sun = () => {
+  const still = useReducedMotion();
+  return (
+    <div className="absolute bottom-0 left-0 w-[70%] overflow-hidden md:-left-[16%] lg:-left-[34%] lg:w-[78%]" aria-hidden="true">
+      <motion.svg viewBox="-200 -200 400 200" className="block w-full" fill="#f3c654" initial={still ? false : { y: "70%" }} animate={{ y: 0 }} transition={{ duration: 1.4, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}>
+        <path d="M-92 0 A92 92 0 0 1 92 0 Z" />
+        {Array.from({ length: 11 }, (_, i) => (
+          <path key={i} d="M-7 -112 L7 -112 L11 -178 L-11 -178 Z" transform={`rotate(${-82 + i * 16.4})`} />
+        ))}
+      </motion.svg>
+    </div>
+  );
+};
+
+// The purple stripe, edge to edge. Phones show the first five shapes.
+const shapes = [
+  { d: "M24 2 A22 22 0 1 1 23.9 2 Z", fill: "#9ebecb" },
+  { d: "M24 3 L47 46 H1 Z", fill: "#f3c654" },
+  { d: "M4 46 V26 a20 20 0 0 1 40 0 V46 Z", fill: "#d2ab80" },
+  { d: "M4 6 H44 V46 H4 Z", fill: "#b3b792" },
+  { d: "M0 46 A24 24 0 0 1 48 46 Z", fill: "#e5d2b8" },
+  { d: "M24 2 A22 22 0 1 1 23.9 2 Z", fill: "#b4b1d6" },
+  { d: "M24 3 L47 46 H1 Z", fill: "#9ebecb" },
+];
+const Stripe = ({ className }) => (
+  <div className={`relative left-1/2 w-screen -translate-x-1/2 bg-[#655e9f] px-6 ${className}`} aria-hidden="true">
+    <div className="mx-auto flex h-14 max-w-6xl items-center justify-between md:h-20">
+      {shapes.map(({ d, fill }, i) => (
+        <svg key={i} viewBox="0 0 48 48" className={`h-7 w-7 md:h-11 md:w-11 ${i > 4 ? "hidden md:block" : ""}`}><path d={d} fill={fill} /></svg>
+      ))}
+    </div>
+  </div>
+);
+
+// Heading on the left, text on the right, a line between parts.
+const Part = ({ title, first, children }) => (
+  <section className={`grid gap-4 ${first ? "" : "border-t border-zinc-700"} py-10 md:grid-cols-[1fr_1.7fr] md:gap-12 md:py-14`}>
+    <h2 className="text-3xl font-bold uppercase leading-tight tracking-tighter text-white md:text-4xl" style={oswald}>{title}</h2>
+    <div className="max-w-2xl space-y-4 text-base leading-relaxed text-zinc-300 md:text-lg md:leading-relaxed">{children}</div>
+  </section>
+);
+
+const TextLink = ({ href, children }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-base font-medium text-[#b4b1d6] underline decoration-[#655e9f] underline-offset-4 transition-colors hover:text-white" style={grotesk}>
+    {children}<ArrowUpRight size={16} aria-hidden="true" />
+  </a>
+);
 
 export default function HipocampusProject() {
-  const goBack = useGoBack();
+  const video = useRef(null);
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  // --- ANIMATION VARIANTS ---
-  const heroVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 0.5, ease: "easeOut" }
-    }
-  };
-
-  const scrollVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 0.6, ease: "easeOut" }
-    },
-    exit: { 
-      opacity: 0, 
-      y: -30, 
-      transition: { duration: 0.4, ease: "easeIn" } 
-    }
+  const playFrom = (seconds) => {
+    const v = video.current;
+    const go = () => { v.currentTime = seconds; v.play().catch(() => {}); };
+    if (v.readyState > 0) go();
+    else { v.addEventListener("loadedmetadata", go, { once: true }); v.load(); }
+    v.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white p-6 md:p-12 overflow-x-hidden">
-      
-      {/* TOP NAV */}
-      <button 
-        onClick={() => goBack()} 
-        className="inline-flex items-center gap-2 text-zinc-400 hover:text-lime-400 mb-12 uppercase tracking-widest text-xs md:text-sm font-bold transition-colors bg-transparent border-none cursor-pointer p-0"
-      >
-        <ArrowLeft size={16} /> Back
-      </button>
+    <main className="min-h-screen overflow-x-hidden bg-zinc-950 px-6 pb-24 pt-8 text-zinc-300 md:pb-32">
+      <div className="mx-auto max-w-6xl">
+        <BackButton accent="group-hover:bg-[#b4b1d6]" />
 
-      {/* HEADER & HERO */}
-      <motion.div 
-        variants={heroVariants}
-        initial="hidden"
-        animate="visible"
-        className="max-w-4xl mx-auto"
-      >
-        <div className="mb-8">
-            <span className="text-lime-400 font-bold tracking-widest uppercase mb-2 block text-xs md:text-sm">
-                Social Enterprise • Mexico (Remote)
-            </span>
-            <h1 
-                className="text-3xl md:text-5xl font-bold uppercase mb-4 leading-tight" 
-                style={{ fontFamily: "'Oswald', sans-serif" }}
-            >
-              Data Engineering & Automation
-            </h1>
-            <h2 className="text-xl text-zinc-400">Hipocampus Centros de Aprendizaje</h2>
+        <header className="flex flex-col gap-5 pb-8 pt-10 md:flex-row md:items-end md:justify-between md:gap-10 md:pb-10 md:pt-14">
+          <h1 className="text-6xl font-bold uppercase leading-none tracking-tighter text-[#b4b1d6] sm:text-7xl lg:text-8xl xl:text-9xl" style={oswald}>
+            Hipocampus<span className="ml-[0.07em] text-[#f3c654]">.</span>
+          </h1>
+          <div className="text-sm leading-relaxed md:text-right lg:text-base">
+            <p className="font-medium text-white" style={grotesk}>Analytics &amp; Operations Intern</p>
+            <p>With the Miller Center for Global Impact</p>
+            <p className="text-zinc-400">July 2025 - Dec 2025, Santa Clara, CA</p>
+          </div>
+        </header>
+
+        <div className="grid grid-cols-1 md:grid-cols-[1.25fr_1fr] md:gap-12">
+          <div className="order-last flex flex-col justify-between gap-12 pb-2 pt-10 md:order-first md:pb-14 md:pt-0">
+            <p className="text-pretty text-2xl font-medium leading-snug tracking-tight text-white lg:text-4xl lg:leading-snug" style={grotesk}>
+              From Santa Clara, I helped a childcare organization in Mexico show how its children are growing, and made that easier to track.
+            </p>
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-8">
+              {numbers.map(({ value, label }) => (
+                <div key={label} className="flex flex-col-reverse justify-end">
+                  <dt className="mt-2 text-sm text-zinc-400">{label}</dt>
+                  <dd className="text-4xl font-medium tracking-tight text-[#b4b1d6] md:text-5xl" style={grotesk}>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            <div className="relative md:h-full">
+              <Sun />
+              <img src="/work/hipocover.jpg" alt="Hipocampus educators laughing together around a long table during a team session" className="relative ml-auto aspect-[4/5] w-[78%] rounded-t-full object-cover object-bottom sm:w-[60%] md:h-full md:w-[88%]" />
+            </div>
+            <Stripe className="md:hidden" />
+          </div>
         </div>
+        <Stripe className="hidden md:block" />
 
-        <img 
-          src="/hipocampus.jpg" 
-          alt="Hipocampus Project" 
-          className="w-full h-[300px] md:h-[500px] object-cover rounded-2xl mb-12 border border-zinc-800"
-        />
-        
-        <div className="prose prose-invert prose-lg max-w-none text-zinc-300 space-y-12">
-          
-          {/* 1. OVERVIEW */}
-          <motion.div 
-            variants={scrollVariants}
-            initial="hidden"
-            whileInView="visible"
-            exit="exit"
-            viewport={{ once: false, amount: 0.2 }}
-            className="border-b border-zinc-800 pb-12"
-          >
-            <h3 className="text-white text-2xl font-bold uppercase tracking-wide mb-6" style={{ fontFamily: "'Oswald', sans-serif" }}>
-                Mission: Closing the Education Gap
-            </h3>
-            <p className="leading-relaxed mb-8">
-                <strong>Hipocampus Centros de Aprendizaje</strong> is a social enterprise based in Mexico that provides affordable, high-quality childcare and education for children aged 0–6. 
-                They target low-income families, specifically factory workers earning minimum wage, to bridge the socioeconomic gap in early childhood development.
+        <Part title="The task" first>
+          <p>
+            I interned through the Miller Center for Global Impact, one of Santa Clara University&rsquo;s Centers of
+            Distinction. They support social entrepreneurs around the world who are working to end poverty, with a focus on
+            women&rsquo;s economic power and climate resilience.
+          </p>
+          <p>
+            Hipocampus is one of the many social enterprises they&rsquo;ve worked with. It&rsquo;s a certified B Corp in
+            Mexico that gives working families access to affordable, high-quality childcare and early education. I worked with
+            their team remotely, from Santa Clara.
+          </p>
+          <p>
+            Their educators regularly check how each child is developing, but recording, analyzing and reporting it was all
+            done by hand. My job was to help them show their impact, and to make the process easier.
+          </p>
+          <div className="flex flex-wrap gap-x-8 gap-y-3">
+            <TextLink href="https://millercenterglobal.org/">Visit the Miller Center</TextLink>
+            <TextLink href="https://www.hipocampus.mx">Visit Hipocampus</TextLink>
+          </div>
+        </Part>
+        <Part title="Hearing their stories">
+          <p>
+            My favorite part was hearing the founders&rsquo; stories about the parents, why they started Hipocampus, and how
+            much it means to the children and to them.
+          </p>
+          <p>
+            It was also really fun to learn how they evaluate a child&rsquo;s growth through their program, and to pick up
+            more domain knowledge along the way.
+          </p>
+        </Part>
+        <Part title="Cleaning the data">
+          <p>
+            The evaluations were typed in by hand, so a typo or a missing accent could turn one child into two. I used R and
+            Excel to clean 1,610 evaluations, fix the duplicates and match them with 7 years of attendance files.
+          </p>
+          <p>
+            I also learned a lot about keeping files organized. We had a version 1, a version 2, a version 2 final, and a
+            &ldquo;version 2 final, use this please&rdquo;!
+          </p>
+        </Part>
+
+        <section className="border-t border-zinc-700 py-10 md:py-14">
+          <div className="grid gap-4 md:grid-cols-[1fr_1.7fr] md:gap-12">
+            <h2 className="text-3xl font-bold uppercase leading-tight tracking-tighter text-white md:text-4xl" style={oswald}>What we found</h2>
+            <p className="max-w-2xl text-base leading-relaxed text-zinc-300 md:text-lg md:leading-relaxed">
+              Another intern and I put everything together in the 2024-25 impact report. Of the children who started below the standard for their
+              age, more than half had reached it by their latest evaluation, in all five areas.
             </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-zinc-900/50 p-6 rounded-xl border border-zinc-800">
-                    <div className="flex items-center gap-3 mb-3">
-                        <div className="p-2 bg-blue-500/10 rounded-lg text-blue-400">
-                            <HeartHandshake size={20} />
-                        </div>
-                        <h4 className="font-bold text-white text-sm uppercase tracking-wide">The B2B Model</h4>
-                    </div>
-                    <p className="text-xs text-zinc-400 leading-relaxed">
-                        Hipocampus partners with corporations (like Danone and Grupo Bimbo) to establish on-site centers. 
-                        The company pays &gt;70% of the cost, making it affordable for employees (~€35/month).
-                    </p>
-                </div>
-
-                <div className="bg-zinc-900/50 p-6 rounded-xl border border-zinc-800">
-                    <div className="flex items-center gap-3 mb-3">
-                        <div className="p-2 bg-pink-500/10 rounded-lg text-pink-400">
-                            <Users size={20} />
-                        </div>
-                        <h4 className="font-bold text-white text-sm uppercase tracking-wide">Community Impact</h4>
-                    </div>
-                    <p className="text-xs text-zinc-400 leading-relaxed">
-                        Beyond childcare, they employ and train local marginalized women as community educators, providing them with a career plan and economic independence.
-                    </p>
-                </div>
-            </div>
-            
-             <div className="flex flex-wrap gap-4 mt-8">
-                <a href="https://www.hipocampus.mx" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-700 bg-zinc-900 text-xs font-bold uppercase tracking-widest hover:border-lime-400 hover:text-lime-400 transition-colors">
-                    <Globe size={14} /> Official Website
-                </a>
-            </div>
-          </motion.div>
-
-          {/* 2. SUMMER: IMPACT REPORTING */}
-          <motion.div 
-            variants={scrollVariants}
-            initial="hidden"
-            whileInView="visible"
-            exit="exit"
-            viewport={{ once: false, amount: 0.2 }}
-            className="border-b border-zinc-800 pb-12"
-          >
-            <span className="text-lime-400 font-bold tracking-widest uppercase mb-2 block text-xs">Phase 1: Summer Internship</span>
-            <h3 className="text-white text-2xl font-bold uppercase tracking-wide mb-6" style={{ fontFamily: "'Oswald', sans-serif" }}>
-                Data Cleaning & Impact Reporting
-            </h3>
-            <p className="leading-relaxed mb-6">
-                During the summer, my primary objective was to produce a comprehensive <strong>Impact Report</strong>. 
-                Before visualizing the data, I had to address significant data hygiene issues, such as manual entry errors 
-                where the same student was recorded twice due to accent variations.
-            </p>
-            
-            <ul className="space-y-4 list-none pl-0">
-                <li className="flex items-start gap-4">
-                    <div className="p-2 bg-purple-500/10 rounded-lg text-purple-400 mt-1 shrink-0">
-                        <Brain size={20} />
-                    </div>
-                    <div>
-                        <strong className="text-white block mb-1">Advanced Data Engineering (ETL)</strong>
-                        <span className="text-sm text-zinc-400">
-                            Cleaned and transformed <strong>1,610 CEDI evaluation records</strong> (16 variables) and merged them with <strong>7 years of attendance files</strong> (~70-80 children/year).
-                            I incorporated ETL skills and validation checks to solve duplicated records caused by inconsistent naming conventions.
-                        </span>
-                    </div>
-                </li>
-                <li className="flex items-start gap-4">
-                    <div className="p-2 bg-orange-500/10 rounded-lg text-orange-400 mt-1 shrink-0">
-                        <SearchCheck size={20} />
-                    </div>
-                    <div>
-                        <strong className="text-white block mb-1">Research & Synthesis</strong>
-                        <span className="text-sm text-zinc-400">
-                           Synthesized ~10 research papers on Mexico’s demographics and early childcare education theories. 
-                           This allowed me to tailor explanations to the relevant audience, translating technical metrics into a compelling narrative that proved Hipocampus students bridge the developmental gap.
-                        </span>
-                    </div>
-                </li>
+          </div>
+          <figure className="mt-8 md:mt-10">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-zinc-300">
+              {levels.map(({ key, label, bar }) => (
+                <li key={key} className="flex items-center gap-2"><span className={`h-3 w-3 rounded-sm ${bar}`} />{label}</li>
+              ))}
             </ul>
-
-            <div className="mt-8">
-                <a 
-                    href="https://www.canva.com/design/DAGwiSODb8c/4HtFJNsLLGgoSUm07ZGx8g/view?utm_content=DAGwiSODb8c&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h30aa04e2f5" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 text-white text-xs font-bold uppercase tracking-widest hover:opacity-90 transition-opacity shadow-lg"
-                >
-                    <Presentation size={16} /> View Final Impact Report
-                </a>
-            </div>
-          </motion.div>
-
-          {/* 3. FALL: AUTOMATION & OPS */}
-          <motion.div 
-            variants={scrollVariants}
-            initial="hidden"
-            whileInView="visible"
-            exit="exit"
-            viewport={{ once: false, amount: 0.2 }}
-            className="mb-12 border-b border-zinc-800 pb-12"
-          >
-            <span className="text-lime-400 font-bold tracking-widest uppercase mb-2 block text-xs">Phase 2: Fall Internship</span>
-            <h3 className="text-white text-2xl font-bold uppercase tracking-wide mb-6" style={{ fontFamily: "'Oswald', sans-serif" }}>
-                Operational Automation
-            </h3>
-            <p className="leading-relaxed mb-6">
-                Moving into the Fall, I focused on preventing inconsistent data at the source. The existing manual Excel workflows resulted 
-                in version control chaos and lack of referential integrity. 
-                To address this, I restructured a relational database and created IDs as well as drop down lists so recording can be as easy as clicking options.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-                <div className="bg-zinc-900/50 p-6 rounded-xl border border-zinc-800 hover:border-lime-400/50 transition-colors">
-                    <div className="flex items-center gap-3 mb-3">
-                        <div className="p-2 bg-green-500/10 rounded-lg text-green-400">
-                            <FileSpreadsheet size={24} />
-                        </div>
-                        <h4 className="font-bold text-white text-sm uppercase tracking-wide">AppSheet Automation</h4>
-                    </div>
-                    <ul className="list-disc pl-5 text-xs text-zinc-400 space-y-2">
-                        <li>Built a custom Google AppSheet app allowing educators to scan QR codes to auto-fill student data.</li>
-                        <li>Eliminated manual data entry errors by implementing dropdown logic based on cohorts and age groups.</li>
-                    </ul>
+            <div className="mt-6 space-y-4 md:space-y-3">
+              {progress.map((row) => (
+                <div key={row.area} className="grid gap-1.5 md:grid-cols-[8rem_1fr] md:items-center md:gap-4">
+                  <p className="text-sm font-medium text-white md:text-base" style={grotesk}>{row.area}</p>
+                  <div className="flex gap-0.5">
+                    {levels.map(({ key, label, bar }) => (
+                      <div key={key} className={`flex h-9 items-center overflow-hidden text-xs font-medium first:rounded-l last:rounded-r sm:text-sm ${key === "same" ? "justify-center" : "pl-2.5"} ${bar}`} style={{ width: `${row[key]}%` }}>
+                        <span className="sr-only">{label}: </span>{row[key]}{key === "reached" && "%"}
+                      </div>
+                    ))}
+                  </div>
                 </div>
-
-                <div className="bg-zinc-900/50 p-6 rounded-xl border border-zinc-800 hover:border-lime-400/50 transition-colors">
-                    <div className="flex items-center gap-3 mb-3">
-                        <div className="p-2 bg-cyan-500/10 rounded-lg text-cyan-400">
-                            <Database size={24} />
-                        </div>
-                        <h4 className="font-bold text-white text-sm uppercase tracking-wide">Database Integrity (SQL)</h4>
-                    </div>
-                    <ul className="list-disc pl-5 text-xs text-zinc-400 space-y-2">
-                        <li>Restructured the database schema to include unique Student IDs, enforcing referential integrity.</li>
-                        <li>Solved the "duplicate record" issue permanently by ensuring every child is uniquely identified across all tables.</li>
-                    </ul>
-                </div>
+              ))}
             </div>
+            <figcaption className="mt-5 max-w-3xl text-sm leading-relaxed text-zinc-400">
+              Share of children who started below the standard for their age. This shows how they progressed, but it can&rsquo;t
+              tell us how much of it came from Hipocampus alone.
+            </figcaption>
+          </figure>
+        </section>
 
-            <div className="flex flex-col gap-4">
-                <h4 className="font-bold text-white text-sm uppercase tracking-wide mb-2">Project Artifacts</h4>
-                
-                <a 
-                    href="https://docs.google.com/spreadsheets/d/1SVG-ee6_uaIEoLlg31zDoT-c9R3mgYb6gt_PayOvWRI/edit?usp=sharing"
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-4 p-4 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-green-500/50 transition-all group"
-                >
-                    <div className="p-3 bg-green-500/10 rounded-lg text-green-400 group-hover:bg-green-500 group-hover:text-black transition-colors">
-                        <Table size={24} />
-                    </div>
-                    <div>
-                        <h5 className="font-bold text-white text-sm uppercase">Restructured Data Dictionary</h5>
-                        <p className="text-xs text-zinc-400 mt-1">View the schema definitions used to standardize the database.</p>
-                    </div>
-                </a>
-
-                <a 
-                    href="/omis105.pdf"
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-4 p-4 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-cyan-500/50 transition-all group"
-                >
-                    <div className="p-3 bg-cyan-500/10 rounded-lg text-cyan-400 group-hover:bg-cyan-500 group-hover:text-black transition-colors">
-                        <FileText size={24} />
-                    </div>
-                    <div>
-                        <h5 className="font-bold text-white text-sm uppercase">Database Management (SQL) Project</h5>
-                        <p className="text-xs text-zinc-400 mt-1">
-                           A class group project modeled off of Hipocampus data, conducting SQL queries to demonstrate how to utilize the restructured data.
-                        </p>
-                    </div>
-                </a>
-            </div>
-          </motion.div>
-
-          {/* --- VIDEO EMBED SECTION --- */}
-          <motion.div 
-            variants={scrollVariants}
-            initial="hidden"
-            whileInView="visible"
-            exit="exit"
-            viewport={{ once: false, amount: 0.2 }}
-            className="mb-16"
-          >
-            <div className="flex items-center gap-3 mb-6 border-b border-zinc-800 pb-4">
-                <div className="p-2 bg-lime-400/10 rounded-lg text-lime-400">
-                    <FileVideo size={24} />
-                </div>
-                <h3 className="text-white text-2xl font-bold uppercase tracking-wide" style={{ fontFamily: "'Oswald', sans-serif" }}>
-                    Final Presentation
-                </h3>
-            </div>
-            
-            <div className="w-full bg-zinc-900 rounded-xl overflow-hidden border border-zinc-800 shadow-2xl relative group mb-8">
-                <video 
-                    className="w-full h-auto aspect-video" 
-                    controls 
-                    preload="metadata"
-                    poster="/hipocampus.jpg" 
-                >
-                    <source src="/Fall Intern Final Presentations.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-
-            <p className="text-sm text-zinc-500 mt-4 mb-8 italic text-center">
-                *Watch my Miller Center fall quarter presentation introducing the automation workflow and data analysis methodology. <br/>
-                Recorded on December 10, 2024 (In-person presentation captured via Zoom).
-            </p>
-
-            <div className="bg-zinc-900/30 rounded-xl p-8 border border-zinc-800/50">
-                <h4 className="font-bold text-white text-lg uppercase mb-6">Key Challenges & Learnings</h4>
-                
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-                    {/* Card 1 */}
-                    <div className="bg-zinc-900/50 p-4 rounded-xl border border-zinc-800 hover:border-lime-400/30 transition-colors h-full group">
-                        <div className="flex flex-col items-start gap-3 mb-3">
-                            <div className="p-2 bg-blue-500/10 rounded-lg text-blue-400">
-                                <Presentation size={18} />
-                            </div>
-                            <h4 className="font-bold text-white text-xs uppercase leading-tight">Technical Storytelling</h4>
-                        </div>
-                        <p className="text-[10px] text-zinc-400 leading-relaxed">
-                            Translated dense technical data into accessible narratives, connecting complex findings directly to business value for stakeholders.
-                        </p>
-                    </div>
-
-                    {/* Card 2 */}
-                    <div className="bg-zinc-900/50 p-4 rounded-xl border border-zinc-800 hover:border-lime-400/30 transition-colors h-full group">
-                        <div className="flex flex-col items-start gap-3 mb-3">
-                            <div className="p-2 bg-purple-500/10 rounded-lg text-purple-400">
-                                <Lightbulb size={18} />
-                            </div>
-                            <h4 className="font-bold text-white text-xs uppercase leading-tight">Navigating Ambiguity</h4>
-                        </div>
-                        <p className="text-[10px] text-zinc-400 leading-relaxed">
-                            Self-directed in ambiguous environments, defining project scope and proactively restructuring the entire data infrastructure without prompting.
-                        </p>
-                    </div>
-
-                    {/* Card 3 */}
-                    <div className="bg-zinc-900/50 p-4 rounded-xl border border-zinc-800 hover:border-lime-400/30 transition-colors h-full group">
-                        <div className="flex flex-col items-start gap-3 mb-3">
-                            <div className="p-2 bg-orange-500/10 rounded-lg text-orange-400">
-                                <Database size={18} />
-                            </div>
-                            <h4 className="font-bold text-white text-xs uppercase leading-tight">Contextualizing Data</h4>
-                        </div>
-                        <p className="text-[10px] text-zinc-400 leading-relaxed">
-                            Learned "clean data" isn't enough; maintained constant dialogue with founders to ensure metrics strictly aligned with educational standards.
-                        </p>
-                    </div>
-
-                    {/* Card 4 */}
-                    <div className="bg-zinc-900/50 p-4 rounded-xl border border-zinc-800 hover:border-lime-400/30 transition-colors h-full group">
-                        <div className="flex flex-col items-start gap-3 mb-3">
-                            <div className="p-2 bg-green-500/10 rounded-lg text-green-400">
-                                <Globe size={18} />
-                            </div>
-                            <h4 className="font-bold text-white text-xs uppercase leading-tight">Technical Constraints</h4>
-                        </div>
-                        <p className="text-[10px] text-zinc-400 leading-relaxed">
-                            Vetted tools against environmental constraints, selecting Google AppSheet specifically for its robust offline capabilities in rural areas.
-                        </p>
-                    </div>
-                </div>
-
-                <h4 className="font-bold text-white text-lg uppercase mb-4 border-t border-zinc-800 pt-8">Q&A Highlights</h4>
-                <div className="space-y-6">
-                    <div>
-                        <p className="text-xs font-bold text-lime-400 uppercase tracking-widest mb-1">Q: Scale of Implementation</p>
-                        <p className="text-sm text-zinc-300 italic">"Are you working with someone to implement this?"</p>
-                        <p className="text-sm text-zinc-400 mt-1">
-                           Yes, I am working directly with the founder. Hipocampus currently operates <strong>11 centers</strong>. Once the model is finalized, the founder plans to roll out this automation across all locations immediately.
-                        </p>
-                    </div>
-                    <div>
-                        <p className="text-xs font-bold text-lime-400 uppercase tracking-widest mb-1">Q: Operational Impact</p>
-                        <p className="text-sm text-zinc-300 italic">"How does this automation help the organization?"</p>
-                        <p className="text-sm text-zinc-400 mt-1">
-                           By automating the backend data entry, I am removing hours of manual administrative overhead. This allows the operations team to pivot their focus from spreadsheets to outward-facing tasks that directly benefit the families and children.
-                        </p>
-                    </div>
-                    <div>
-                        <p className="text-xs font-bold text-lime-400 uppercase tracking-widest mb-1">Q: Retrospective</p>
-                        <p className="text-sm text-zinc-300 italic">"What would you change?"</p>
-                        <p className="text-sm text-zinc-400 mt-1">
-                           In the beginning, due to the lack of a structured onboarding process, we spent a lot of time trying to gather context. If I were to do this again, I would immediately schedule regular check-in meetings, ask deeper questions, and not be afraid to request access to necessary materials.
-                        </p>
-                    </div>
-                </div>
-            </div>
-          </motion.div>
-
+        <Part title="Making it easier">
+          <p>
+            In the fall, I worked on stopping the errors where they start, so I built a prototype app for recording evaluations. I compared different platforms and chose Google AppSheet, because it works offline for centers in rural areas.
+          </p>
+          <p>It was projected to cut manual intake time by 50%.</p>
+          <p>
+            I also brought the same problem to my database class, where our group designed a database modeled on Hipocampus&rsquo;s
+            records and wrote SQL queries to show how it could be used.
+          </p>
+          <div className="flex flex-wrap gap-x-8 gap-y-3">
+            <TextLink href="/omis105.pdf">Read the class report</TextLink>
+            <TextLink href="https://docs.google.com/spreadsheets/d/1SVG-ee6_uaIEoLlg31zDoT-c9R3mgYb6gt_PayOvWRI/edit?usp=sharing">See the data dictionary</TextLink>
+          </div>
+        </Part>
+        <div className="pb-10 md:pb-14">
+          <p className="text-base text-zinc-300 md:text-lg">With the prototype, educators could:</p>
+          <dl className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+            {prototype.map(({ name, text }) => (
+              <div key={name}>
+                <dt className="font-medium text-[#b4b1d6]" style={grotesk}>{name}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-zinc-400 md:text-base">{text}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        {/* BOTTOM NAVIGATION FOOTER - MOBILE OPTIMIZED */}
-        <div className="mt-12 md:mt-24 border-t border-zinc-800 pt-8 md:pt-12 pb-24 md:pb-12 flex flex-row justify-between items-center gap-4">
-            
-            {/* LEFT: Go Back */}
-            <button 
-                onClick={() => goBack()} 
-                className="group flex items-center gap-2 text-zinc-400 hover:text-white transition-colors cursor-pointer bg-transparent border-none text-left w-auto"
-            >
-                <div className="p-2 md:p-3 rounded-full border border-zinc-800 group-hover:border-lime-400 group-hover:bg-lime-400 group-hover:text-black transition-all shrink-0">
-                    <ArrowLeft size={16} className="md:w-5 md:h-5" />
-                </div>
-                <div className="flex flex-col items-start min-w-0">
-                    <span className="text-[8px] md:text-[10px] uppercase tracking-widest text-zinc-500">Go</span>
-                    <span className="font-bold uppercase tracking-wider text-xs md:text-sm">Back</span>
-                </div>
-            </button>
+        <Part title="What I learned">
+          <p>
+            The impact report was mostly for families, and if you just show parents the data, it doesn&rsquo;t really make
+            much sense to them. The same data point can also mean very different things without context.
+          </p>
+          <p>
+            So I was constantly asking for more context, and I read 10+ research papers on early childhood education and
+            Mexico&rsquo;s demographics. I had to understand the field myself before I could explain what a score means for a
+            child.
+          </p>
+          <p>
+            If I did this again, I would schedule regular check-ins right away, ask deeper questions, and not be afraid to ask
+            for the materials I need.
+          </p>
+        </Part>
 
-            {/* RIGHT GROUP: Next Internship + Next Project */}
-            <div className="flex flex-row gap-2 md:gap-8 items-center justify-end">
-                
-                {/* Next Internship */}
-                <Link 
-                    to="/internships/teamlink" 
-                    className="group flex items-center gap-2 text-zinc-400 hover:text-white transition-colors cursor-pointer justify-end"
-                >
-                    <div className="flex flex-col items-end min-w-0">
-                        <span className="text-[8px] md:text-[10px] uppercase tracking-widest text-zinc-500 text-right">Internship</span>
-                        <span className="font-bold uppercase tracking-wider text-xs md:text-sm text-right">TeamLink</span>
-                    </div>
-                </Link>
-
-                {/* Vertical Divider for Mobile */}
-                <div className="w-[1px] h-6 bg-zinc-800"></div>
-
-                {/* Next Project */}
-                <Link 
-                    to="/projects/realseq" 
-                    className="group flex items-center gap-2 text-zinc-400 hover:text-white transition-colors cursor-pointer justify-end"
-                >
-                    <div className="flex flex-col items-end min-w-0">
-                        <span className="text-[8px] md:text-[10px] uppercase tracking-widest text-zinc-500 text-right">Project</span>
-                        <span className="font-bold uppercase tracking-wider text-xs md:text-sm text-right">GetVirtual</span>
-                    </div>
-                    <div className="p-2 md:p-3 rounded-full border border-zinc-800 group-hover:border-lime-400 group-hover:bg-lime-400 group-hover:text-black transition-all shrink-0">
-                        <ArrowRight size={16} className="md:w-5 md:h-5" />
-                    </div>
-                </Link>
-            </div>
-
-        </div>
-
-      </motion.div>
-    </div>
+        <section className="grid items-start gap-8 border-t border-zinc-700 pt-10 md:pt-14 lg:grid-cols-[1fr_1.5fr] lg:gap-12">
+          <div>
+            <h2 className="text-3xl font-bold uppercase leading-tight tracking-tighter text-white md:text-4xl" style={oswald}>Final presentation</h2>
+            <p className="mt-4 text-base leading-relaxed text-zinc-300 md:text-lg md:leading-relaxed">
+              I shared my work with the Miller Center in December 2025. It&rsquo;s about 12 minutes, so you can click a time to
+              jump to that part.
+            </p>
+          </div>
+          <video ref={video} className="aspect-video w-full scroll-mt-6 rounded-2xl bg-zinc-900 object-cover lg:row-span-2" controls preload="none" poster="/work/hipocampus/presentation.jpg">
+            <source src="/Fall Intern Final Presentations.mp4" type="video/mp4" />
+          </video>
+          <ol className="-mt-2 lg:-mt-4">
+            {chapters.map(({ at, label }) => (
+              <li key={at}>
+                <button type="button" onClick={() => playFrom(at)} className="group grid w-full grid-cols-[3.75rem_1fr] rounded py-1.5 text-left text-sm leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-white md:text-base">
+                  <span className="font-medium tabular-nums text-[#b4b1d6]" style={grotesk}>{clock(at)}</span>
+                  <span className="text-zinc-300 transition-colors group-hover:text-white">{label}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+    </main>
   );
 }

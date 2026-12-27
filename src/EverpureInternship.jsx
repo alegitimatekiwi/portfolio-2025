@@ -1,6 +1,5 @@
 import { useEffect } from "react";
-import { ArrowLeft } from "lucide-react";
-import useGoBack from "./useGoBack";
+import BackButton from "./BackButton";
 
 /* =============================================================================
   EVERPURE INTERNSHIP
@@ -42,19 +41,16 @@ const Photo = ({ src, alt, caption, className = "", imgClass = "" }) => (
 );
 
 export default function EverpureInternship() {
-  const goBack = useGoBack();
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-zinc-950 px-6 pb-24 pt-8 text-zinc-300 md:pb-32">
       <div className="mx-auto max-w-6xl">
-        <button type="button" onClick={goBack} className="-ml-2 inline-flex items-center gap-2 rounded p-2 text-sm outline-none transition-colors hover:text-[#ff8a1f] focus-visible:ring-2 focus-visible:ring-[#ff8a1f]">
-          <ArrowLeft size={16} /> Back
-        </button>
+        <BackButton accent="group-hover:bg-[#ff8a1f]" />
 
         <header className="flex flex-col gap-5 pb-8 pt-10 md:flex-row md:items-end md:justify-between md:gap-10 md:pb-10 md:pt-14">
           <h1 className="text-6xl font-bold uppercase leading-none tracking-tighter text-[#ff8a1f] sm:text-7xl lg:text-9xl" style={oswald}>
-            Everpure.
+            Everpure<span className="ml-[0.07em] text-white">.</span>
           </h1>
           <div className="text-sm leading-relaxed md:text-right lg:text-base">
             <p className="font-medium text-white" style={grotesk}>Business Intelligence &amp; Analytics Intern</p>
@@ -92,8 +88,9 @@ export default function EverpureInternship() {
             tracked.
           </p>
           <p>
-            My favorite part was talking with an engineer about why the numbers didn&rsquo;t match. We worked through their
-            workflow until we could see why things were the way they were.
+            My favorite part was talking to different engineers and seeing how each of them works. The ASEs I talked to were
+            across different regions and stages of life, so hearing their different approaches, and the different challenges
+            they run into, was really refreshing and fascinating to me.
           </p>
         </Part>
         <Part title="Building it">

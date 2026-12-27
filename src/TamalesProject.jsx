@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { Link } from "react-router-dom";
-import useGoBack from "./useGoBack";
+import BackButton from "./BackButton";
 
 /* =============================================================================
   CHIKEN'S TAMALES
@@ -106,7 +106,6 @@ function Receipt() {
 }
 
 export default function TamalesProject() {
-  const goBack = useGoBack();
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
@@ -114,9 +113,7 @@ export default function TamalesProject() {
       {/* 1. TITLE */}
       <header className={RED}>
         <Shell className="pb-12 pt-6 md:pb-16 md:pt-8">
-          <button type="button" onClick={goBack} className="-ml-2 inline-flex items-center gap-2 rounded p-2 text-sm font-medium outline-none hover:text-[#f3b42d] focus-visible:ring-2 focus-visible:ring-[#f3b42d]">
-            <ArrowLeft size={16} /> Back
-          </button>
+          <BackButton accent="group-hover:bg-[#f3b42d]" />
           <motion.h1
             initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: "easeOut" }}
             className="mt-6 text-[24vw] font-bold uppercase leading-[0.92] tracking-tighter md:mt-8 md:whitespace-nowrap md:text-[min(calc((100vw_-_80px)/6.95),10.75rem)]"

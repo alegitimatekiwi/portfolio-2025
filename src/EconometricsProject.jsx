@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ArrowLeft } from "lucide-react";
-import useGoBack from "./useGoBack";
+import BackButton from "./BackButton";
 
 // Average daily crimes within 100 m of a bar or full-liquor restaurant (license types 47 and 48),
 // all sports, from the lab's merged daily data. "games" is the number of home game days.
@@ -149,15 +148,12 @@ const Note = ({ title, children }) => (
 );
 
 const EconometricsProject = () => {
-  const goBack = useGoBack();
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
   <div className="min-h-screen overflow-x-hidden bg-zinc-950 px-6 py-8 text-zinc-300 md:px-12">
     <div className="mx-auto max-w-6xl">
-      <button type="button" onClick={goBack} className="inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white">
-        <ArrowLeft size={16} /> Back
-      </button>
+      <BackButton />
 
       <BarMap>
         <header className="order-1 lg:col-start-1">

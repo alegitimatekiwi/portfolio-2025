@@ -33,11 +33,12 @@ const internships = [
   {
     org: "Hipocampus, with the Miller Center",
     role: "Analytics & Operations Intern",
-    period: "July 2025 - Sept 2025",
+    period: "July 2025 - Dec 2025",
     location: "Santa Clara, CA",
-    result: "Cleaned and merged 1,610 evaluation records with 7 years of attendance data, and helped build an intake prototype projected to cut manual time by 50%.",
+    result: "Cleaned and merged 1,610 evaluation records with 7 years of attendance data, and built an intake prototype projected to cut manual time by 50%.",
     image: "/work/hipocover.jpg",
     link: "/projects/hipocampus",
+    hover: "group-hover:bg-[#b4b1d6]",
     span: "md:col-span-5",
   },
   {
@@ -73,7 +74,7 @@ const stock = (id) => `https://images.unsplash.com/photo-${id}?q=80&w=500&auto=f
 const groups = [
   {
     id: "admissions",
-    title: "Admissions",
+    title: "Admissions & outreach",
     roles: [
       { role: "International Specialist Intern", org: "SCU Undergraduate Admission", period: "Jan 2025 - Present", image: "/work/ambassador.jpg", link: "/projects/scu-content", description: "Pitched and created this role, then launched SCU's WeChat channel for Chinese families." },
       { role: "Student Ambassador", org: "SCU Undergraduate Admission", period: "April 2024 - Present", image: "/work/ambassador.jpg", description: "Selected as 1 of 30 from 200+ applicants. Leads 40+ tours and 30+ panels for up to 75 people." },
