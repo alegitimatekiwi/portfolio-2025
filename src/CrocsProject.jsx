@@ -13,7 +13,7 @@ export default function CrocsProject() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white p-6 md:p-12 selection:bg-lime-400 selection:text-black">
+    <div className="min-h-screen bg-zinc-950 text-white p-6 md:p-12">
       
       {/* TOP NAV: Back Button (History) */}
       <button 

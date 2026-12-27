@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 
 /* CONTACT: one clear invitation, then every way to reach me as a simple list. */
-const EMAIL = "elaine.zhang.ly@gmail.com";
+const EMAIL = "ezhang2@scu.edu";
 const grotesk = { fontFamily: "'Space Grotesk', sans-serif" };
 
 const links = [
@@ -10,7 +10,7 @@ const links = [
   { label: "Resume", detail: "PDF", href: "/resume.pdf" },
   { label: "GitHub", detail: "alegitimatekiwi", href: "https://github.com/alegitimatekiwi?tab=repositories" },
   { label: "Photography", detail: "ezhang2.myportfolio.com", href: "https://ezhang2.myportfolio.com/" },
-  { label: "School email", detail: "ezhang2@scu.edu", href: "mailto:ezhang2@scu.edu" },
+  { label: "Personal email", detail: "elaine.zhang.ly@gmail.com", href: "mailto:elaine.zhang.ly@gmail.com" },
 ];
 
 export default function Contact() {
@@ -33,7 +33,7 @@ export default function Contact() {
           Let's connect<span className="text-lime-400">.</span>
         </h2>
         <p className="mt-6 max-w-md text-lg leading-relaxed text-zinc-300">
-          I'd love to talk about new opportunities, collaborations, or just technology and entrepreneurship.
+          I'm looking for full-time roles starting summer 2027, ideally in the Bay Area. If you're hiring, or just want to talk about data, photography or anime, I'd love to hear from you!
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <a

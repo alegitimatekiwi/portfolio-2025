@@ -57,14 +57,14 @@ const internships = [
 
 const stock = (id) => `https://images.unsplash.com/photo-${id}?q=80&w=500&auto=format&fit=crop`;
 
-// Every row has the same shape. Hovering one shows its photo beside the list.
-// `skills` sits under the group name. The stock() images are placeholders:
+// Each role is one line. Hovering it shows its photo and description beside the
+// list; without room or hover (phones, tablets) the description sits under the
+// role instead. The stock() images are placeholders:
 // replace them with your own photos from public/work.
 const groups = [
   {
     id: "admissions",
     title: "Admissions",
-    skills: "Outreach, CRM, public speaking",
     roles: [
       { role: "International Specialist Intern", org: "SCU Undergraduate Admission", period: "Jan 2025 - Present", image: "/work/ambassador.jpg", link: "/projects/scu-content", description: "Pitched and created this role, then launched SCU's WeChat channel for Chinese families." },
       { role: "Student Ambassador", org: "SCU Undergraduate Admission", period: "April 2024 - Present", image: "/work/ambassador.jpg", description: "Selected as 1 of 30 from 200+ applicants. Leads 40+ tours and 30+ panels for up to 75 people." },
@@ -73,7 +73,6 @@ const groups = [
   {
     id: "technology",
     title: "Technology",
-    skills: "Leadership, events, analytics",
     roles: [
       { role: "Founder & President", org: "INFORMS at SCU", period: "March 2025 - Present", image: stock("1523240795612-9a054b0db644"), description: "Leads a team of 10+. Launched an undergraduate datathon and an engineering pitch competition." },
     ],
@@ -81,7 +80,6 @@ const groups = [
   {
     id: "media",
     title: "Media & publications",
-    skills: "Editing, budgets, deadlines",
     roles: [
       { role: "Managing Editor & Operations Manager", org: "The Redwood yearbook", period: "June 2024 - Present", image: stock("1544716278-ca5e3f4abd8c"), description: "Leads 17 staff and a $27,000 budget on a 78-spread book." },
       { role: "Photo Editor", org: "The Santa Clara newspaper", period: "June 2025 - Present", image: stock("1516035069371-29a1b244cc32"), description: "Leads News, Scene and Sports coverage with 3 photographers and 2 freelancers on 24-hour turnarounds." },
@@ -91,12 +89,10 @@ const groups = [
   },
   {
     id: "mentoring",
-    title: "Teaching & mentoring",
-    skills: "Training, coaching, communication",
+    title: "Teaching & advising",
     roles: [
       { role: "Lead Teaching Assistant", org: "BUSN 70, Leavey School", period: "Sept 2024 - Present", image: stock("1524178232363-1fb2b075b655"), description: "Trained 20+ TAs and rebuilt onboarding for a required course of 500+ students." },
       { role: "Peer Career Consultant", org: "Leavey School of Business", period: "Sept 2026 - Present", image: stock("1573497019940-1c28c88b4f3e"), description: "Meets one-on-one with business students about career paths, industries and professional skills." },
-      { role: "Mentor", org: "ACE Leadership Program", period: "Sept 2025 - Present", image: stock("1521737604893-d14cc237f11d"), description: "Mentors younger students in Leavey's ACE Leadership Program." },
     ],
   },
 ];
@@ -164,7 +160,7 @@ function RoleRow({ item, onActivate }) {
         <span className="col-start-2 row-start-1 self-center text-lime-400 md:col-start-auto md:row-start-auto">
           {link && <ArrowRight size={16} />}
         </span>
-        <span className="col-span-2 text-sm leading-relaxed text-zinc-400 md:col-span-4">{description}</span>
+        <span className="col-span-2 text-sm leading-relaxed text-zinc-400 md:col-span-4 lg:[@media(hover:hover)]:sr-only">{description}</span>
       </Row>
     </li>
   );
@@ -190,7 +186,7 @@ function PhotoPanel({ active }) {
           ))}
         </div>
         <p className="mt-4 text-lg font-medium leading-snug text-white" style={grotesk}>{active.role}</p>
-        <p className="mt-1 text-sm leading-relaxed text-zinc-400">{active.org}</p>
+        <p className="mt-1 text-sm leading-relaxed text-zinc-300">{active.description}</p>
       </div>
     </div>
   );
@@ -208,7 +204,6 @@ function RoleList() {
           <motion.div key={group.id} id={group.id} {...reveal} className="scroll-mt-28 border-t border-zinc-600 pt-6 xl:grid xl:grid-cols-[160px_minmax(0,1fr)] xl:gap-8">
             <h4 className="mb-2 text-xl font-medium leading-tight tracking-tight text-white md:text-2xl xl:pt-3" style={grotesk}>
               {group.title}
-              <span className="mt-2 block text-xs font-normal leading-relaxed tracking-normal text-zinc-400" style={mono}>{group.skills}</span>
             </h4>
             <ul className="[&>li:last-child]:border-0">
               {group.roles.map((item) => (

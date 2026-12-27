@@ -18,6 +18,7 @@ import Experience from "./Experience";
 import Memberships from "./Memberships";
 import BeyondWork from "./BeyondWork";
 import CustomCursor from "./CustomCursor";
+import SoftSelection from "./SoftSelection";
 import ProjectMosaic from "./ProjectMosaic";
 import IntroLoader, { shouldPlayIntro } from "./IntroLoader";
 
@@ -82,7 +83,7 @@ function Home() {
   };
 
   return (
-    <div onClick={glide} className="relative min-h-screen bg-zinc-950 text-white selection:bg-lime-400 selection:text-black overflow-x-clip w-full">
+    <div onClick={glide} className="relative min-h-screen bg-zinc-950 text-white overflow-x-clip w-full">
 
       {showIntro && <IntroLoader />}
 
@@ -138,11 +139,10 @@ function Home() {
                     whileInView="visible"
                     viewport={{ once: true }}
                 >
-                    <p className="text-zinc-400 leading-relaxed text-base lg:text-lg w-full mb-6">
-                        Whether I’m behind a camera, leading a tour, or deep in a dataset, I’m always looking for the story. 
-                        I believe the best decisions come from understanding the narrative behind the numbers. 
-                        By combining technical skills and human insight, I help projects find their voice and make a tangible impact.
-                    </p>
+                    <div className="mb-6 max-w-3xl space-y-4 text-base leading-relaxed text-zinc-300 lg:text-lg lg:leading-relaxed">
+                        <p>When I applied to Santa Clara, all I had was the website. What really makes this place, I only learned by talking to people and showing up. So I asked if I could help other families see it too, and that became the university's WeChat channel.</p>
+                        <p>I work with data the same way. The numbers tell me what happened, but I usually have to go talk to someone to find out why.</p>
+                    </div>
                 </motion.div>
                 
                 <div className="grid grid-cols-1 min-[520px]:grid-cols-2 gap-x-8 gap-y-10 md:gap-8 lg:gap-12 pt-4">
@@ -152,10 +152,9 @@ function Home() {
                             <div className="space-y-3 text-zinc-400 text-sm">
                                 <p className="text-lg text-white font-bold mb-1">Santa Clara University</p>
                                 <div>
-                                    <div className="flex gap-2">
-                                        <strong className="text-white shrink-0">Major:</strong>
-                                        <span>Accounting Information Systems and Economics (Data Analysis)</span>
-                                    </div>
+                                    <p className="font-medium text-white">Accounting Information Systems, BSC</p>
+                                    <p className="mt-3 font-medium text-white">Economics, BS (STEM)</p>
+                                    <p>Data Analysis Concentration</p>
 
                                     <p className="mt-3">
                                         <strong className="text-white">Minor:</strong> 
@@ -278,6 +277,7 @@ export default function App() {
   return (
     <>
       <CustomCursor />
+      <SoftSelection />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/projects/hipocampus" element={<HipocampusProject />} />

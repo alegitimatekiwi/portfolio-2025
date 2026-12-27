@@ -41,7 +41,7 @@ export default function RealSeqProject() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white p-6 md:p-12 selection:bg-lime-400 selection:text-black overflow-x-hidden">
+    <div className="min-h-screen bg-zinc-950 text-white p-6 md:p-12 overflow-x-hidden">
       
       {/* TOP NAV */}
       <button 

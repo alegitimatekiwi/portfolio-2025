@@ -11,7 +11,7 @@ import { ArrowRight, LayoutDashboard, LayoutGrid } from "lucide-react";
 */
 const projects = [
   {
-    title: "Econometrics in R & Stata",
+    title: "Econometrics in R",
     category: "Research",
     description: "Regression studies on minimum wage and employment, sporting events and crime, and gender equality in Africa.",
     images: ["/work/econometrics.jpg"],

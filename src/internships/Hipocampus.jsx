@@ -4,7 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 
 const Hipocampus = () => {
   return (
-    <div className="min-h-screen bg-black text-white p-8 md:p-12 font-sans selection:bg-lime-400 selection:text-black">
+    <div className="min-h-screen bg-black text-white p-8 md:p-12 font-sans">
       {/* Back Button */}
       <Link 
         to="/#experiences" 

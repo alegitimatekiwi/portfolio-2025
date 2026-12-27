@@ -3,6 +3,7 @@ import { Fragment, useState } from "react";
 /* =============================================================================
   BEYOND WORK
   One sentence. Each interest in it changes the photo beside it.
+  Below it, a few notes with the details.
   =============================================================================
 */
 const stock = (id) => `https://images.unsplash.com/photo-${id}?q=80&w=1200&auto=format&fit=crop`;
@@ -19,10 +20,17 @@ const interests = [
   { phrase: "building websites", image: stock("1547658719-da2b51169166") },
 ];
 
+const notes = [
+  { title: "Photography", text: "I'm Photo Editor of The Santa Clara, and I'm taking a film class in winter 2027." },
+  { title: "Japanese", text: "I'm playing Pokémon Pokopia in Japanese, which counts as studying. I also once gave a class presentation in Japanese on religion in Weathering With You." },
+  { title: "Games", text: "I play a lot of Splatoon 3, mostly Salmon Run." },
+];
+
 export default function BeyondWork() {
   const [active, setActive] = useState(0);
   const last = interests.length - 1;
   return (
+    <>
     <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
       <p className="text-2xl font-medium leading-normal tracking-tight text-zinc-400 md:text-3xl md:leading-normal" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
         When I&rsquo;m off the clock, I&rsquo;m usually{" "}
@@ -58,5 +66,14 @@ export default function BeyondWork() {
         ))}
       </div>
     </div>
+    <dl className="mt-10 grid gap-x-10 gap-y-6 md:mt-14 md:grid-cols-3">
+      {notes.map(({ title, text }) => (
+        <div key={title} className="border-t border-white/10 pt-4">
+          <dt className="text-lg font-medium text-white" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{title}</dt>
+          <dd className="mt-1 text-sm leading-relaxed text-zinc-300 md:text-base md:leading-relaxed">{text}</dd>
+        </div>
+      ))}
+    </dl>
+    </>
   );
 }

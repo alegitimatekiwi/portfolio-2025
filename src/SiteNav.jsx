@@ -21,7 +21,7 @@ const nav = [
     all: "All experience",
     items: [
       { label: "Internships", note: "Everpure, Hipocampus, TeamLink and Crocs", href: "#internships" },
-      { label: "On-Campus Involvements", note: "Admissions, INFORMS, media and mentoring", href: "#on-campus" },
+      { label: "On-Campus Involvements", note: "Admissions, INFORMS, media and teaching", href: "#on-campus" },
       { label: "Other involvements", note: "ACE, Civil Society Institute and more", href: "#programs" },
     ],
   },
@@ -31,7 +31,7 @@ const nav = [
     heading: "What I've built and analyzed",
     all: "All projects",
     items: [
-      { label: "Econometrics in R & Stata", note: "Wages, crime rates and gender equality", to: "/projects/econometrics" },
+      { label: "Econometrics in R", note: "Wages, crime rates and gender equality", to: "/projects/econometrics" },
       { label: "GetVirtual Client Work", note: "RealSeq BioTech and Hale.Nani.Kai", to: "/projects/realseq" },
       { label: "SCU Content Creation", note: "International student recruitment", to: "/projects/scu-content" },
       { label: "Chiken's Tamales", note: "Website and photos for a food stand", to: "/projects/tamales" },

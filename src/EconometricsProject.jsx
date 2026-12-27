@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 
 const EconometricsProject = () => {
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-300 p-6 md:p-12 font-sans selection:bg-lime-400 selection:text-black">
+    <div className="min-h-screen bg-zinc-950 text-zinc-300 p-6 md:p-12 font-sans">
       <Link to="/" className="inline-flex items-center gap-2 text-lime-400 hover:text-white transition-colors mb-8 text-sm font-bold uppercase tracking-widest">
         <ArrowLeft size={16} /> Back to Home
       </Link>
@@ -24,7 +24,7 @@ const EconometricsProject = () => {
         </p>
 
         <div className="flex flex-wrap gap-3 mb-12">
-          {["R Programming", "Stata", "Regression Modeling", "Data Cleaning", "Quantitative Research"].map(skill => (
+          {["R Programming", "Regression Modeling", "Data Cleaning", "Quantitative Research"].map(skill => (
             <span key={skill} className="px-4 py-1.5 border border-zinc-700 bg-zinc-900/50 rounded-full text-xs font-bold uppercase tracking-wider text-lime-400">
               {skill}
             </span>
@@ -56,6 +56,13 @@ const EconometricsProject = () => {
                     <TrendingUp size={16} /> 5% Temp. Spike Identified
                 </div>
             </div>
+        </div>
+
+        <div className="mb-16 border-t border-zinc-700 pt-8 md:grid md:grid-cols-[1fr_2fr] md:gap-8">
+            <h3 className="mb-4 text-2xl font-bold text-white">Checking the bars</h3>
+            <p className="text-lg leading-relaxed text-zinc-300">
+                For a research project on sports and crime, I had to figure out which bars in California were actually open when a game was on. The license records had dates, but I wanted to be sure they were right. So I went through old Google Street View photos and looked for each bar in my sample. (One building was blocked by a train.) The dates mostly held up.
+            </p>
         </div>
 
         <div className="prose prose-invert prose-lg max-w-none">

@@ -73,7 +73,7 @@ export default function Hero() {
         >
           <p className="text-xl font-medium leading-snug tracking-tight text-lime-400 lg:text-2xl" style={grotesk}>Business, data & technology</p>
           <p className="mt-3 max-w-lg leading-relaxed text-zinc-300 lg:text-lg">
-            I'm a business student at Santa Clara University who turns complex data into strategies people can act on, through storytelling and problem solving.
+            I'm graduating from Santa Clara University in June 2027 and looking for a role in tech where I get to work with both data and people, like solutions engineering, business operations or analytics.
           </p>
           <div className="mt-6 flex flex-col items-start gap-x-6 gap-y-2 text-sm font-medium lg:flex-row lg:items-center" style={grotesk}>
             <a

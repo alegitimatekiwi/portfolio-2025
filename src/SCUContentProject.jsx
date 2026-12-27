@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 
 const SCUContentProject = () => {
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-300 p-6 md:p-12 font-sans selection:bg-lime-400 selection:text-black">
+    <div className="min-h-screen bg-zinc-950 text-zinc-300 p-6 md:p-12 font-sans">
       <Link to="/" className="inline-flex items-center gap-2 text-lime-400 hover:text-white transition-colors mb-8 text-sm font-bold uppercase tracking-widest">
         <ArrowLeft size={16} /> Back to Home
       </Link>
