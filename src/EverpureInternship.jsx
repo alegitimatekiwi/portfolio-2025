@@ -1,11 +1,13 @@
 import { useEffect } from "react";
+import { ArrowUpRight } from "lucide-react";
 import BackButton from "./BackButton";
 
 /* =============================================================================
   EVERPURE INTERNSHIP
   Same charcoal and fonts as the home page, with Everpure's orange as the accent.
   The wording is Elaine's, from the LinkedIn recap and resume. The dashboards are
-  internal: never add screenshots, figures from them, or coworkers' names here.
+  internal: never add screenshots, figures from them, or coworkers' names here. The
+  one exception is the public LinkedIn recommendation, which Elaine chose to quote.
   =============================================================================
 */
 const oswald = { fontFamily: "'Oswald', sans-serif" };
@@ -139,6 +141,19 @@ export default function EverpureInternship() {
           </div>
         </section>
 
+        <Part title="From my mentor">
+          <blockquote className="text-pretty text-2xl font-medium leading-snug tracking-tight text-white lg:text-3xl lg:leading-snug" style={grotesk}>
+            &ldquo;Anyone who adds Elaine to their team is getting a rockstar, someone who is detail-oriented, willing to go above
+            and beyond, and adds excitement to the day of anyone who crosses her path.&rdquo;
+          </blockquote>
+          <p className="text-base">Christopher Jordan, Sales Operations Analyst</p>
+          <div className="pt-2">
+            <a href="https://www.linkedin.com/in/elainezhangly/details/recommendations/" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 rounded-full border border-[#ff8a1f] py-2.5 pl-5 pr-4 text-base font-medium text-[#ff8a1f] outline-none transition-colors duration-300 hover:bg-[#ff8a1f] hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-white" style={grotesk}>
+              LinkedIn recommendation
+              <ArrowUpRight size={18} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+            </a>
+          </div>
+        </Part>
         <Part title="What I learned">
           <p>
             Coming in, I thought most of the work would be in Tableau and SQL, but I realized so much about data is about

@@ -1,375 +1,216 @@
-import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { 
-  ArrowLeft, ArrowRight, Quote, Linkedin, ExternalLink, Globe, Instagram, 
-  BarChart3, Users, LayoutTemplate, Camera, Building2, Briefcase, Smartphone 
-} from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { useEffect } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import BackButton from "./BackButton";
 
+/* =============================================================================
+  TEAMLINK INTERNSHIP
+  Same layout and fonts as the other company pages, with a palette from
+  TeamLink's 2024 banners: black and white, Sydney Harbour teal and sunset peach. The map pin comes from the "I" in their logo. Facts come from Elaine's
+  LinkedIn post and resume. Never use anything from the internal demo portal.
+  =============================================================================
+*/
+const oswald = { fontFamily: "'Oswald', sans-serif" };
+const grotesk = { fontFamily: "'Space Grotesk', sans-serif" };
+
+const numbers = [
+  { value: "5,000+", label: "users segmented" },
+  { value: "250+", label: "agents at the event I photographed" },
+  { value: "10", label: "CGI vendors compared" },
+  { value: "5", label: "weeks in Sydney" },
+];
+
+const stops = [
+  { name: "Developers", text: "build the homes" },
+  { name: "Agencies", text: "manage what's for sale" },
+  { name: "Agents", text: "match buyers with a home" },
+  { name: "Clients", text: "get the keys" },
+];
+
+const pinPath = "M20 0 C8.9 0 0 8.9 0 20 C0 33 20 56 20 56 C20 56 40 33 40 20 C40 8.9 31.1 0 20 0 Z M20 12 A8 8 0 1 1 19.9 12 Z";
+
+// Peach sky fading into teal water, like the harbour on their banners.
+const Sunset = ({ id, across }) => (
+  <defs>
+    <linearGradient id={id} x1="0" y1="0" x2={across ? "1" : "0"} y2={across ? "0" : "1"}>
+      <stop offset="0" stopColor="#f0a582" />
+      <stop offset="0.35" stopColor="#e9b79c" />
+      <stop offset="1" stopColor="#5f9ea0" />
+    </linearGradient>
+  </defs>
+);
+
+// The title, with the "I" as a map pin that drops in once.
+const Title = () => {
+  const still = useReducedMotion();
+  return (
+    <h1 className="flex items-end text-6xl font-bold uppercase leading-none tracking-tighter text-white sm:text-7xl lg:text-8xl xl:text-9xl" style={oswald}>
+      <span className="sr-only">TeamLink</span>
+      <span aria-hidden="true">Teaml</span>
+      <motion.svg viewBox="0 0 40 56" className="mx-[0.05em] mb-[0.03em] h-[0.86em] w-auto" aria-hidden="true" initial={still ? false : { y: "-60%", opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.35 }}>
+        <Sunset id="title-sunset" />
+        <path fillRule="evenodd" d={pinPath} fill="url(#title-sunset)" />
+      </motion.svg>
+      <span aria-hidden="true">nk<span className="ml-[0.07em] text-[#f0a582]">.</span></span>
+    </h1>
+  );
+};
+
+// Heading on the left, text on the right, a line between parts.
+const Part = ({ title, children }) => (
+  <section className="grid gap-4 border-t border-zinc-700 py-10 md:grid-cols-[1fr_1.7fr] md:gap-12 md:py-14">
+    <h2 className="text-3xl font-bold uppercase leading-tight tracking-tighter text-white md:text-4xl" style={oswald}>{title}</h2>
+    <div className="max-w-2xl space-y-4 text-base leading-relaxed text-zinc-300 md:text-lg md:leading-relaxed">{children}</div>
+  </section>
+);
+
+const LinkButton = ({ href, children }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 rounded-full border border-[#5f9ea0] py-2.5 pl-5 pr-4 text-base font-medium text-[#8cc4c4] outline-none transition-colors duration-300 hover:bg-[#8cc4c4] hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-white" style={grotesk}>
+    {children}
+    <ArrowUpRight size={18} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+  </a>
+);
+
+// The journey as a route: across on computers, down on phones.
+const Route = () => {
+  const still = useReducedMotion();
+  const draw = { hidden: { clipPath: "inset(0 100% 0 0)" }, shown: { clipPath: "inset(0 0% 0 0)", transition: { duration: 1.8, ease: "easeInOut" } } };
+  return (
+    <motion.figure className="pb-10 md:pb-14" initial={still ? false : "hidden"} whileInView="shown" viewport={{ once: true }}>
+      <div className="relative">
+        <motion.svg variants={draw} viewBox="0 0 1000 150" preserveAspectRatio="none" className="absolute inset-x-0 top-0 hidden h-[150px] w-full md:block" aria-hidden="true">
+          <Sunset id="route-sunset" across />
+          <path d="M20 120 C130 120 160 70 270 70 S410 120 520 120 S660 70 770 70" fill="none" stroke="url(#route-sunset)" strokeWidth="3" vectorEffect="non-scaling-stroke" />
+        </motion.svg>
+        <span className="absolute bottom-10 left-[15px] top-8 w-[3px] bg-gradient-to-b from-[#f0a582] to-[#5f9ea0] md:hidden" aria-hidden="true" />
+        <ol className="relative space-y-7 md:grid md:grid-cols-4 md:space-y-0">
+          {stops.map(({ name, text }, i) => (
+            <li key={name} className="flex items-center gap-5 md:block">
+              <div className={`shrink-0 md:flex md:h-[150px] md:items-end ${i % 2 ? "md:pb-[80px]" : "md:pb-[30px]"}`}>
+                <svg viewBox="0 0 40 56" className="h-11 w-auto fill-white md:h-14" aria-hidden="true"><path d={pinPath.split(" M20 12")[0]} /><circle cx="20" cy="20" r="8" fill="#121414" /></svg>
+              </div>
+              <div>
+                <p className="text-xl font-medium text-white" style={grotesk}>{name}</p>
+                <p className="text-sm text-zinc-400 md:text-base">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </motion.figure>
+  );
+};
+
 export default function TeamLinkProject() {
-  
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white p-6 md:p-12">
-      
-      {/* TOP NAV: Back Button */}
-      <BackButton />
+    <main className="min-h-screen overflow-x-hidden bg-zinc-950 px-6 pb-24 pt-8 text-zinc-300 md:pb-32">
+      <div className="mx-auto max-w-6xl">
+        <BackButton accent="group-hover:bg-[#8cc4c4]" />
 
-      {/* HEADER & HERO */}
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="max-w-4xl mx-auto"
-      >
-        <div className="mb-8">
-            <span className="text-lime-400 font-bold tracking-widest uppercase mb-2 block text-xs md:text-sm">
-                Proptech • Sydney, Australia
-            </span>
-            <h1 
-                className="text-3xl md:text-5xl font-bold uppercase mb-4 leading-tight" 
-                style={{ fontFamily: "'Oswald', sans-serif" }}
-            >
-              Digital Marketing & Strategy
-            </h1>
-            <h2 className="text-xl text-zinc-400">TeamLink</h2>
+        <header className="flex flex-col gap-5 pb-8 pt-10 md:flex-row md:items-end md:justify-between md:gap-10 md:pb-10 md:pt-14">
+          <Title />
+          <div className="text-sm leading-relaxed md:text-right lg:text-base">
+            <p className="font-medium text-white" style={grotesk}>Digital Marketing Intern</p>
+            <p>Property technology startup</p>
+            <p className="text-zinc-400">June 2024 - July 2024, Sydney, Australia</p>
+          </div>
+        </header>
+
+        <div className="grid grid-cols-1 gap-10 pb-12 md:grid-cols-[1.25fr_1fr] md:gap-12 md:pb-16">
+          <div className="order-last flex flex-col justify-between gap-12 md:order-first">
+            <p className="text-pretty text-2xl font-medium leading-snug tracking-tight text-white lg:text-4xl lg:leading-snug" style={grotesk}>
+              I spent a summer in Sydney helping a property startup understand its users, and photographing one of its biggest events.
+            </p>
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-8">
+              {numbers.map(({ value, label }) => (
+                <div key={label} className="flex flex-col-reverse justify-end">
+                  <dt className="mt-2 text-sm text-zinc-400">{label}</dt>
+                  <dd className="text-4xl font-medium tracking-tight text-[#8cc4c4] md:text-5xl" style={grotesk}>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <img src="/work/teamlink/frame.jpg" alt="Elaine laughing behind a cardboard Instagram frame in the TeamLink office" className="aspect-[4/5] w-full rounded-2xl object-cover" />
         </div>
 
-        <img 
-          src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?q=80&w=2670&auto=format&fit=crop" 
-          alt="Sydney Skyline" 
-          className="w-full h-[300px] md:h-[450px] object-cover rounded-2xl mb-12 border border-zinc-800"
-        />
-        
-        <div className="prose prose-invert prose-lg max-w-none text-zinc-300 space-y-12">
-          
-          {/* 1. WHAT IS TEAMLINK? (Clean Grid - No Cards) */}
-          <div className="border-b border-zinc-800 pb-12">
-            <h3 className="text-white text-2xl font-bold uppercase tracking-wide mb-6" style={{ fontFamily: "'Oswald', sans-serif" }}>
-                What is TeamLink?
-            </h3>
-            <p className="leading-relaxed mb-10 text-zinc-300">
-                TeamLink is an AI-driven SaaS platform that unifies the fragmented real estate ecosystem into a single super-app, digitizing workflows to connect every stakeholder in real-time.
-            </p>
-            
-            {/* Functional Grid - NO CARD BACKGROUNDS, Perfect Alignment */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                
-                {/* Developers */}
-                <div className="flex gap-4">
-                    <div className="shrink-0 p-2 bg-blue-500/10 rounded-lg text-blue-400 h-fit mt-1">
-                        <Building2 size={24} />
-                    </div>
-                    <div>
-                        <h4 className="text-white font-bold text-sm uppercase tracking-wide mb-2">Developers</h4>
-                        <p className="text-xs text-zinc-400 leading-relaxed">
-                            End-to-end settlement management, finance tracking, and automated sales reporting for total project visibility.
-                        </p>
-                    </div>
-                </div>
-
-                {/* Agencies */}
-                <div className="flex gap-4">
-                    <div className="shrink-0 p-2 bg-lime-400/10 rounded-lg text-lime-400 h-fit mt-1">
-                        <Briefcase size={24} />
-                    </div>
-                    <div>
-                        <h4 className="text-white font-bold text-sm uppercase tracking-wide mb-2">Agencies</h4>
-                        <p className="text-xs text-zinc-400 leading-relaxed">
-                            Streamlined inventory control with real-time stock allocation and automated workflow management.
-                        </p>
-                    </div>
-                </div>
-
-                {/* Agents */}
-                <div className="flex gap-4">
-                    <div className="shrink-0 p-2 bg-orange-500/10 rounded-lg text-orange-400 h-fit mt-1">
-                        <Smartphone size={24} />
-                    </div>
-                    <div>
-                        <h4 className="text-white font-bold text-sm uppercase tracking-wide mb-2">Agents</h4>
-                        <p className="text-xs text-zinc-400 leading-relaxed">
-                            AI-Driven CRM for pipeline monitoring, commission tracking, and real-time deal status alerts.
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-
-            {/* COMPANY LINKS */}
-            <div className="flex flex-wrap gap-4 mt-10">
-                <a 
-                    href="https://www.teamlink.com.au/" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-700 bg-zinc-900 text-xs font-bold uppercase tracking-widest hover:border-lime-400 hover:text-lime-400 transition-colors"
-                >
-                    <Globe size={14} /> Official Website
-                </a>
-                <a 
-                    href="https://www.instagram.com/teamlink.au/" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-700 bg-zinc-900 text-xs font-bold uppercase tracking-widest hover:border-pink-500 hover:text-pink-500 transition-colors"
-                >
-                    <Instagram size={14} /> Instagram
-                </a>
-            </div>
+        <Part title="The task">
+          <p>
+            TeamLink is a proptech (property technology) startup, and part of the project marketing agency HOME789. Their platform connects developers, agents and clients for
+            off-the-plan properties, which are homes sold before they&rsquo;re built.
+          </p>
+          <p>
+            I was only there for 5 weeks, but it was a special opportunity to go beyond traditional marketing campaigns and see
+            the strategy behind them.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <LinkButton href="https://www.teamlink.com.au/">Visit TeamLink</LinkButton>
+            <LinkButton href="https://www.instagram.com/teamlink.au/">See their Instagram</LinkButton>
           </div>
-
-          {/* 2. MY IMPACT (Aligned Bullet Points) */}
-          <div>
-            <h3 className="text-white text-2xl font-bold uppercase tracking-wide mb-8" style={{ fontFamily: "'Oswald', sans-serif" }}>
-                My Impact
-            </h3>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                
-                {/* Card 1: Data */}
-                <div className="bg-zinc-900/50 p-6 rounded-xl border border-zinc-800 hover:border-lime-400/50 transition-colors">
-                    <div className="flex items-center gap-3 mb-4">
-                        <div className="p-2 bg-lime-400/10 rounded-lg text-lime-400">
-                            <BarChart3 size={24} />
-                        </div>
-                        <h4 className="font-bold text-white uppercase tracking-wider text-sm">Data & Analytics</h4>
-                    </div>
-                    {/* Changed list-inside to pl-5 for correct indentation alignment */}
-                    <ul className="list-disc pl-5 text-sm text-zinc-400 space-y-2">
-                        <li>Segmented complex user data based on past purchasing behaviors.</li>
-                        <li>Executed targeted email marketing campaigns (EDMs) with improved engagement.</li>
-                    </ul>
-                </div>
-
-                {/* Card 2: UX */}
-                <div className="bg-zinc-900/50 p-6 rounded-xl border border-zinc-800 hover:border-lime-400/50 transition-colors">
-                    <div className="flex items-center gap-3 mb-4">
-                        <div className="p-2 bg-purple-500/10 rounded-lg text-purple-400">
-                            <LayoutTemplate size={24} />
-                        </div>
-                        <h4 className="font-bold text-white uppercase tracking-wider text-sm">UX Optimization</h4>
-                    </div>
-                    <ul className="list-disc pl-5 text-sm text-zinc-400 space-y-2">
-                        <li>Created comprehensive process maps to identify workflow gaps.</li>
-                        <li>Optimized platform user experience for developer and agency clients.</li>
-                    </ul>
-                </div>
-
-                {/* Card 3: Content */}
-                <div className="bg-zinc-900/50 p-6 rounded-xl border border-zinc-800 hover:border-lime-400/50 transition-colors">
-                    <div className="flex items-center gap-3 mb-4">
-                        <div className="p-2 bg-blue-500/10 rounded-lg text-blue-400">
-                            <Users size={24} />
-                        </div>
-                        <h4 className="font-bold text-white uppercase tracking-wider text-sm">Content Strategy</h4>
-                    </div>
-                    <ul className="list-disc pl-5 text-sm text-zinc-400 space-y-2">
-                        <li>Designed and managed company social media profiles and digital assets.</li>
-                        <li>Ensured consistent brand messaging across all digital channels.</li>
-                    </ul>
-                </div>
-
-                {/* Card 4: Project Mgmt */}
-                <div className="bg-zinc-900/50 p-6 rounded-xl border border-zinc-800 hover:border-lime-400/50 transition-colors">
-                    <div className="flex items-center gap-3 mb-4">
-                        <div className="p-2 bg-orange-500/10 rounded-lg text-orange-400">
-                            <Camera size={24} />
-                        </div>
-                        <h4 className="font-bold text-white uppercase tracking-wider text-sm">Project Coordination</h4>
-                    </div>
-                    <ul className="list-disc pl-5 text-sm text-zinc-400 space-y-2">
-                        <li>Led communications with CGI vendors regarding pricing and logistics.</li>
-                        <li>Facilitated the launch of a new project marketing proposal.</li>
-                    </ul>
-                </div>
-
-            </div>
-          </div>
-
-          {/* 3. THE LENS (Photography Side Quest) */}
-          <div>
-            <h3 className="text-white text-2xl font-bold uppercase tracking-wide mb-4" style={{ fontFamily: "'Oswald', sans-serif" }}>
-                Beyond the Role
-            </h3>
-            <p className="leading-relaxed">
-               I also stepped in as the official photographer for the <strong>Marquet & Mary Agent Day</strong>, 
-               one of the company's largest events attended by over 250 agents. This offered a unique opportunity to observe 
-               how digital strategy translates into real-world community building.
-            </p>
-          </div>
-
-          {/* RECOMMENDATION CARD (THEO) */}
-          <div className="bg-zinc-900 border border-zinc-800 p-8 rounded-2xl relative overflow-hidden group hover:border-lime-400/50 transition-colors">
-            <div className="absolute top-0 right-0 p-4 opacity-10">
-                <Quote size={80} />
-            </div>
-            
-            <div className="flex items-center gap-4 mb-6">
-                <div className="w-14 h-14 rounded-full bg-zinc-800 overflow-hidden border-2 border-zinc-700 shrink-0">
-                    <img src="/TheoA.jpg" alt="Theo Adricula" className="w-full h-full object-cover" />
-                </div>
-                <div>
-                    <h4 className="font-bold text-white text-lg leading-none">Theo Adricula</h4>
-                    <p className="text-xs text-lime-400 uppercase tracking-widest mt-1">Group Marketing Manager</p>
-                </div>
-            </div>
-
-            <p className="italic text-zinc-300 leading-relaxed relative z-10">
-              "Elaine stood out for her initiative, collaboration, and analytical skills... Her ability to analyse data, provide actionable insights, and propose optimisations for platform processes made her an indispensable part of the program. Elaine demonstrated a rare combination of strategic thinking and hands-on execution... Her contributions had a lasting impact on the success of the program."
-            </p>
-
-            <div className="mt-6 pt-6 border-t border-zinc-800 flex justify-between items-center">
-                 <span className="text-xs text-zinc-500">October 15, 2024</span>
-                 <a 
-                    href="https://www.linkedin.com/in/theoadricula/"
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white flex items-center gap-1 transition-colors"
-                 >
-                    View Profile <ExternalLink size={12} />
-                 </a>
-            </div>
-          </div>
-
-          {/* Section 4 */}
-          <div>
-             <h3 className="text-white text-xl font-bold uppercase tracking-wide mb-2" style={{ fontFamily: "'Oswald', sans-serif" }}>
-                Continuous Growth
-            </h3>
-            <p className="leading-relaxed text-sm text-zinc-400">
-                During this period, I also dedicated 50+ hours to self-study, achieving my <strong>ARGUS Enterprise Certification</strong> 
-                to deepen my proficiency in commercial real estate financial flow.
-            </p>
-          </div>
-
-          {/* AESTHETIC LINKEDIN POST */}
-          <div className="mt-16 pt-8 border-t border-zinc-800">
-             <h3 className="text-white text-xl font-bold uppercase tracking-wide mb-8 text-center" style={{ fontFamily: "'Oswald', sans-serif" }}>
-                Read more from my linkedin post
-             </h3>
-             
-             {/* THE ENTIRE CARD IS A LINK */}
-             <a 
-                href="https://www.linkedin.com/posts/elainezhang2027_teamlink-proptech-marketingintern-activity-7244203186608074752--q-b?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEcVUK0BD-8w_CFKXOKWum3KqNubf1K6UFQ"
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="block max-w-xl mx-auto bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden hover:border-zinc-500 hover:scale-[1.01] transition-all duration-300 shadow-2xl cursor-pointer group"
-             >
-                 
-                 {/* Header */}
-                 <div className="p-4 flex gap-3 items-start border-b border-zinc-800/50 group-hover:bg-zinc-800/50 transition-colors">
-                    <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 bg-zinc-800">
-                        <img src="/ezheadshot.jpg" alt="Elaine" className="w-full h-full object-cover" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                        <div className="flex justify-between items-start">
-                             <div>
-                                <h4 className="text-sm font-bold text-white group-hover:text-blue-400 transition-colors">Elaine Zhang</h4>
-                                <p className="text-[10px] text-zinc-400 truncate">Accounting & Information Systems</p>
-                                <div className="flex items-center gap-1 text-[10px] text-zinc-500 mt-0.5">
-                                    <span>1y • </span>
-                                    <span>Edited</span>
-                                </div>
-                             </div>
-                             <Linkedin size={16} className="text-[#0077b5]" />
-                        </div>
-                    </div>
-                 </div>
-
-                 {/* Content Body */}
-                 <div className="p-4 text-sm text-zinc-300 leading-relaxed space-y-3 bg-zinc-900 group-hover:bg-zinc-900/80 transition-colors">
-                    <p>
-                        🌍 <span className="font-bold text-white">Taking my career journey across continents!</span> 🇦🇺
-                    </p>
-                    <p>
-                        This summer, I had the amazing opportunity to intern in NSW Sydney, Australia, as a Digital Marketing Intern at Teamlink, a diverse proptech startup!
-                    </p>
-                    <p>
-                        For me, my 5 weeks at Teamlink was a special opportunity to work beyond the traditional marketing campaigns...
-                    </p>
-                    <p className="opacity-80">
-                         My role involved optimizing customer journey maps, analyzing user data for email automations...
-                    </p>
-                 </div>
-
-                 {/* 3-IMAGE COLLAGE LAYOUT */}
-                 <div className="grid grid-cols-2 gap-0.5 bg-black h-64 md:h-80 w-full border-y border-zinc-800/50 opacity-90 group-hover:opacity-100 transition-opacity">
-                    {/* Image 1 (Large Left) */}
-                    <div className="h-full w-full relative overflow-hidden">
-                        <img 
-                            src="/teamlink1.jpg" 
-                            alt="TeamLink 1" 
-                            className="absolute inset-0 w-full h-full object-cover" 
-                        />
-                    </div>
-                    
-                    {/* Right Column (Stacked 2 & 3) */}
-                    <div className="grid grid-rows-2 gap-0.5 h-full w-full">
-                        <div className="relative w-full h-full overflow-hidden">
-                             <img 
-                                src="/teamlink2.jpg" 
-                                alt="TeamLink 2" 
-                                className="absolute inset-0 w-full h-full object-cover" 
-                             />
-                        </div>
-                        <div className="relative w-full h-full overflow-hidden">
-                             <img 
-                                src="/teamlink3.jpg" 
-                                alt="TeamLink 3" 
-                                className="absolute inset-0 w-full h-full object-cover" 
-                             />
-                        </div>
-                    </div>
-                 </div>
-
-                 {/* Action Bar (Visual only) */}
-                 <div className="px-4 py-3 border-t border-zinc-800/50 flex justify-between items-center bg-zinc-900 group-hover:bg-zinc-800/50 transition-colors">
-                    <span className="text-xs font-bold text-lime-400 uppercase tracking-widest flex items-center gap-2">
-                        Read Full Post <ExternalLink size={12} />
-                    </span>
-                 </div>
-             </a>
-
-          </div>
-
+        </Part>
+        <Part title="Understanding the users">
+          <p>
+            With the Data &amp; AI team, I helped segment 5,000+ users in Brevo based on what they had bought before, so the
+            emails they got were more relevant to them.
+          </p>
+          <p>
+            I also created social media posts and email campaigns, and researched competitors, including 10 CGI companies, to help
+            improve the marketing services for property developers.
+          </p>
+        </Part>
+        <Part title="Mapping the journey">
+          <p>
+            With the UI/UX team, I helped map out how developers, agencies and clients all fit together on the platform.
+          </p>
+          <p>
+            It helped me realize that it&rsquo;s not only important to see what&rsquo;s in the process, but also to find the
+            gaps and make the experience better.
+          </p>
+        </Part>
+        <Route />
+        <Part title="Getting people started">
+          <p>
+            There wasn&rsquo;t one place to find all the access you needed when you joined, so I compiled everything into an
+            onboarding doc.
+          </p>
+          <p>
+            I also helped a little with the Data and UI/UX teams&rsquo; guides for new users. They used Scribe, which records
+            your clicks and turns them into step-by-step instructions.
+          </p>
+        </Part>
+        <Part title="Behind the camera">
+          <p>
+            I was so honored to be the official photographer for TeamLink&rsquo;s Marquet &amp; Mary Agent Day, with over 250 agents! I also helped with the prep work and setup, so I got to see an event come together from start to finish.
+          </p>
+          <p>
+            I also went to the Proptech Awards and met other companies in the field, which gave me a new appreciation for how
+            much work goes into an event.
+          </p>
+        </Part>
+        <div className="grid gap-4 pb-10 sm:grid-cols-2 md:gap-6 md:pb-14">
+          <img src="/work/teamlink/awards.jpg" alt="The TeamLink team holding funny speech bubble signs at the 2024 Proptech Awards" loading="lazy" className="aspect-[3/2] w-full rounded-2xl object-cover" />
+          <img src="/work/teamlink/team.jpg" alt="The TeamLink team standing together between two TeamLink banners" loading="lazy" className="aspect-[3/2] w-full rounded-2xl object-cover" />
         </div>
-
-        {/* BOTTOM NAVIGATION FOOTER */}
-        <div className="mt-24 border-t border-zinc-800 pt-12 flex flex-col md:flex-row justify-between items-center gap-8">
-            
-            {/* LEFT: Previous Internship */}
-            <Link 
-                to="/projects/hipocampus" 
-                className="group flex items-center gap-4 text-zinc-400 hover:text-white transition-colors cursor-pointer w-full md:w-auto justify-start"
-            >
-                <div className="p-3 rounded-full border border-zinc-800 group-hover:border-lime-400 group-hover:bg-lime-400 group-hover:text-black transition-all">
-                    <ArrowLeft size={20} />
-                </div>
-                <div className="flex flex-col items-start">
-                    <span className="text-[10px] uppercase tracking-widest text-zinc-500">Previous Internship</span>
-                    <span className="font-bold uppercase tracking-wider text-sm">Hipocampus</span>
-                </div>
-            </Link>
-
-            {/* RIGHT: Next Internship */}
-            <Link 
-                to="/internships/crocs" 
-                className="group flex items-center gap-4 text-zinc-400 hover:text-white transition-colors cursor-pointer w-full md:w-auto justify-end"
-            >
-                <div className="flex flex-col items-end">
-                    <span className="text-[10px] uppercase tracking-widest text-zinc-500">Next Internship</span>
-                    <span className="font-bold uppercase tracking-wider text-sm">Crocs Asia</span>
-                </div>
-                <div className="p-3 rounded-full border border-zinc-800 group-hover:border-lime-400 group-hover:bg-lime-400 group-hover:text-black transition-all">
-                    <ArrowRight size={20} />
-                </div>
-            </Link>
-
-        </div>
-
-      </motion.div>
-    </div>
+        <Part title="From my manager">
+          <blockquote className="text-pretty text-2xl font-medium leading-snug tracking-tight text-white lg:text-3xl lg:leading-snug" style={grotesk}>
+            &ldquo;Her professional work was extensively used in our marketing efforts.&rdquo;
+          </blockquote>
+          <p className="text-base">Theo Adricula, Group Marketing Manager, on my Agent Day photos</p>
+          <div className="pt-2">
+            <LinkButton href="https://www.linkedin.com/in/elainezhangly/details/recommendations/">LinkedIn recommendation</LinkButton>
+          </div>
+        </Part>
+        <Part title="After Sydney">
+          <p>
+            After the internship, I spent 50+ hours on self-study and earned my ARGUS Enterprise Certification, to better
+            understand the financial side of commercial real estate.
+          </p>
+          <div className="pt-2">
+            <LinkButton href="https://www.linkedin.com/posts/elainezhang2027_teamlink-proptech-marketingintern-activity-7244203186608074752--q-b">Read my LinkedIn post</LinkButton>
+          </div>
+        </Part>
+      </div>
+    </main>
   );
 }

@@ -49,6 +49,7 @@ const internships = [
     result: "Segmented 5,000+ users in the CRM and helped streamline onboarding.",
     image: "/work/teamlinkcover.jpg",
     link: "/internships/teamlink",
+    hover: "group-hover:bg-[#8cc4c4]",
     span: "md:col-span-6",
     compact: true,
   },
