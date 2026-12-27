@@ -16,6 +16,7 @@ const grotesk = { fontFamily: "'Space Grotesk', sans-serif" };
 const numbers = [
   { value: "1,610", label: "evaluations cleaned" },
   { value: "7", label: "years of attendance files" },
+  { value: "11", label: "childcare centers" },
   { value: "5", label: "areas of development" },
 ];
 
@@ -133,11 +134,11 @@ export default function HipocampusProject() {
         <div className="grid grid-cols-1 md:grid-cols-[1.25fr_1fr] md:gap-12">
           <div className="order-last flex flex-col justify-between gap-12 pb-2 pt-10 md:order-first md:pb-14 md:pt-0">
             <p className="text-pretty text-2xl font-medium leading-snug tracking-tight text-white lg:text-4xl lg:leading-snug" style={grotesk}>
-              From Santa Clara, I helped a childcare organization in Mexico show how its children are growing, and made that easier to track.
+              I helped a childcare organization in Mexico show how its children are growing, and made that easier to track.
             </p>
             <dl className="grid grid-cols-2 gap-x-6 gap-y-8">
               {numbers.map(({ value, label }) => (
-                <div key={label} className="flex flex-col-reverse justify-end first:col-span-2">
+                <div key={label} className="flex flex-col-reverse justify-end">
                   <dt className="mt-2 text-sm text-zinc-400">{label}</dt>
                   <dd className="text-4xl font-medium tracking-tight text-[#b4b1d6] md:text-5xl" style={grotesk}>{value}</dd>
                 </div>
