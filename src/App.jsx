@@ -139,7 +139,8 @@ function Home() {
                     whileInView="visible"
                     viewport={{ once: true }}
                 >
-                    <div className="mb-6 max-w-3xl space-y-4 text-base leading-relaxed text-zinc-300 lg:text-lg lg:leading-relaxed">
+                    <div className="mb-6 max-w-3xl space-y-4 text-pretty text-base leading-relaxed text-zinc-300 lg:text-lg lg:leading-relaxed">
+                        <p>Whether I’m behind a camera, leading a tour, or deep in a dataset, I’m always looking for the story.</p>
                         <p>When I applied to Santa Clara, all I had was the website. What really makes this place, I only learned by talking to people and showing up. So I asked if I could help other families see it too, and that became the university's WeChat channel.</p>
                         <p>I work with data the same way. The numbers tell me what happened, but I usually have to go talk to someone to find out why.</p>
                     </div>
