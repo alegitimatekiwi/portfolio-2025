@@ -21,8 +21,9 @@ const interests = [
 ];
 
 const notes = [
-  { title: "Photography", text: "I'm Photo Editor of The Santa Clara, and I'm taking a film class in winter 2027." },
+  { title: "Photography", text: "I'm Photo Editor of The Santa Clara, and I'm taking a film class in winter 2027. I love shooting basketball, because you can capture so much in one instant, and the little moments between people when I travel." },
   { title: "Japanese", text: "I'm playing Pokémon Pokopia in Japanese, which counts as studying. I also once gave a class presentation in Japanese on religion in Weathering With You." },
+  { title: "Anime", text: "Two I really like are Delicious in Dungeon and Spy x Family." },
   { title: "Games", text: "I play a lot of Splatoon 3, mostly Salmon Run." },
 ];
 
@@ -66,7 +67,7 @@ export default function BeyondWork() {
         ))}
       </div>
     </div>
-    <dl className="mt-10 grid gap-x-10 gap-y-6 md:mt-14 md:grid-cols-3">
+    <dl className="mt-10 grid gap-x-10 gap-y-6 md:mt-14 md:grid-cols-2 lg:grid-cols-4">
       {notes.map(({ title, text }) => (
         <div key={title} className="border-t border-white/10 pt-4">
           <dt className="text-lg font-medium text-white" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{title}</dt>

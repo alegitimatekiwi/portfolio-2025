@@ -20,19 +20,20 @@ const impact = [
     title: "Different questions, same habit: check the data first",
     text: ["Sales, education, startups, public safety and wages. In each one, I start with where the numbers come from."],
     list: [
-      { name: "Everpure", text: "Sales engineering dashboards from Salesforce and ServiceNow data." },
+      { name: "Everpure", text: "Sales engineering dashboards from Salesforce and ServiceNow data.", to: "/internships/everpure" },
       { name: "Hipocampus", text: "Child development results matched with 7 years of attendance records.", to: "/projects/hipocampus" },
       { name: "Miller Center", text: "What drives admission to a social enterprise accelerator, in Python." },
-      { name: "Urban Issues Research Lab", text: "Sports events and crime across 7 cities." },
+      { name: "Urban Issues Research Lab", text: "Sports events and crime across 7 California cities.", to: "/projects/econometrics" },
       { name: "Minimum wage study", text: "10 years of labor data across 50 states.", to: "/projects/econometrics" },
     ],
   },
   {
-    value: "4",
+    value: "4+",
     label: "dashboards used in VP-level reviews",
     title: "One view of how a sales engineering team is doing",
     text: [
-      "At Everpure, the numbers my manager needed lived in different systems and didn't always agree. I interviewed the people behind them, worked out which definitions to trust, and turned my manager's vision into four dashboards over 120+ rounds of feedback.",
+      "At Everpure, the numbers my manager needed lived in different systems and didn't always agree. I interviewed the people behind them, worked out which definitions to trust, and turned my manager's vision into four main dashboards over 120+ rounds of feedback.",
+      "My favorite part was talking with an engineer about why the numbers didn't match. We worked through their workflow and how the data gets tracked until we could see why things were the way they were.",
       "The dashboards are internal, so I can't show them here, but I'm happy to talk through how I built them.",
     ],
     list: [
@@ -41,6 +42,7 @@ const impact = [
       { name: "SE utilization", text: "How systems engineers' time was being used." },
       { name: "Fusion enablement", text: "Enablement for Fusion, one of the company's functions." },
     ],
+    link: { to: "/internships/everpure", label: "See the Everpure page" },
   },
   {
     value: "$27K",

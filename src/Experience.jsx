@@ -20,23 +20,31 @@ const internships = [
     org: "Everpure (formerly Pure Storage)",
     role: "Business Intelligence & Analytics Intern",
     period: "June 2026 - Sept 2026",
-    result: "Built 4 interactive dashboards unifying Salesforce and ServiceNow data, used in VP-level Q2 and first-half reviews and refined over 120+ rounds of feedback.",
+    location: "Santa Clara, CA",
+    result: "Built 4+ interactive dashboards unifying Salesforce and ServiceNow data, used in VP-level Q2 and first-half reviews and refined over 120+ rounds of feedback.",
     name: "Everpure",
+    image: "/work/everpurecover.jpg",
+    alt: "Elaine at a conference table in front of a large Everpure screen",
+    position: "object-top",
+    link: "/internships/everpure",
+    hover: "group-hover:bg-[#ff8a1f]",
     span: "md:col-span-7",
   },
   {
     org: "Hipocampus, with the Miller Center",
     role: "Analytics & Operations Intern",
     period: "July 2025 - Sept 2025",
+    location: "Santa Clara, CA",
     result: "Cleaned and merged 1,610 evaluation records with 7 years of attendance data, and helped build an intake prototype projected to cut manual time by 50%.",
     image: "/work/hipocover.jpg",
     link: "/projects/hipocampus",
     span: "md:col-span-5",
   },
   {
-    org: "TeamLink, Sydney",
+    org: "TeamLink",
     role: "Digital Marketing Intern",
     period: "June 2024 - July 2024",
+    location: "Sydney, Australia",
     result: "Segmented 5,000+ users in the CRM and helped streamline onboarding.",
     image: "/work/teamlinkcover.jpg",
     link: "/internships/teamlink",
@@ -44,9 +52,10 @@ const internships = [
     compact: true,
   },
   {
-    org: "Crocs Asia, Shanghai",
+    org: "Crocs Asia",
     role: "E-Commerce Department Intern",
     period: "July 2023 - Aug 2023",
+    location: "Shanghai, China",
     result: "Processed 50+ purchase orders in SAP and wrote the team's onboarding guide.",
     image: "/work/crocscover.jpg",
     link: "/internships/crocs",
@@ -105,12 +114,12 @@ const reveal = {
 };
 
 function FeaturedCard({ item }) {
-  const { org, role, period, result, image, name, link, span, compact } = item;
+  const { org, role, period, location, result, image, alt = "", position = "", hover = "group-hover:bg-lime-400", name, link, span, compact } = item;
   const body = (
     <>
       <div className={`relative flex-none overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 ${compact ? "h-44 md:h-52" : "h-52 md:h-72"}`}>
         {image ? (
-          <img src={image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+          <img src={image} alt={alt} loading="lazy" className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] ${position}`} />
         ) : (
           <div className="flex h-full items-end p-6">
             <span className="text-5xl font-bold uppercase leading-none tracking-tighter text-lime-400 md:text-6xl" style={{ fontFamily: "'Oswald', sans-serif" }}>
@@ -119,12 +128,12 @@ function FeaturedCard({ item }) {
           </div>
         )}
         {link && (
-          <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#f5f2ea] text-zinc-950 transition-all duration-300 group-hover:-rotate-45 group-hover:bg-lime-400">
+          <span className={`absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#f5f2ea] text-zinc-950 transition-all duration-300 group-hover:-rotate-45 ${hover}`}>
             <ArrowRight size={16} />
           </span>
         )}
       </div>
-      <p className="mt-4 text-xs text-zinc-400" style={mono}>{period}</p>
+      <p className="mt-4 flex flex-wrap justify-between gap-x-4 text-xs text-zinc-400" style={mono}><span>{period}</span><span>{location}</span></p>
       <h4 className="mt-1 text-xl font-medium leading-tight tracking-tight text-white md:text-2xl" style={grotesk}>{role}</h4>
       <p className="mt-1 text-sm font-medium text-lime-400" style={grotesk}>{org}</p>
       <p className="mt-2 max-w-xl text-sm leading-relaxed text-zinc-300">{result}</p>
