@@ -17,7 +17,6 @@ const numbers = [
   { value: "1,610", label: "evaluations cleaned" },
   { value: "7", label: "years of attendance files" },
   { value: "5", label: "areas of development" },
-  { value: "10+", label: "research papers" },
 ];
 
 // Children who started below the standard for their age, from the 2024-25 impact report (rounded).
@@ -138,7 +137,7 @@ export default function HipocampusProject() {
             </p>
             <dl className="grid grid-cols-2 gap-x-6 gap-y-8">
               {numbers.map(({ value, label }) => (
-                <div key={label} className="flex flex-col-reverse justify-end">
+                <div key={label} className="flex flex-col-reverse justify-end first:col-span-2">
                   <dt className="mt-2 text-sm text-zinc-400">{label}</dt>
                   <dd className="text-4xl font-medium tracking-tight text-[#b4b1d6] md:text-5xl" style={grotesk}>{value}</dd>
                 </div>
@@ -263,8 +262,7 @@ export default function HipocampusProject() {
             much sense to them. The same data point can also mean very different things without context.
           </p>
           <p>
-            So I was constantly asking for more context, and I read 10+ research papers on early childhood education and
-            Mexico&rsquo;s demographics. I had to understand the field myself before I could explain what a score means for a
+            So I was constantly asking for more context. I had to understand the field myself before I could explain what a score means for a
             child.
           </p>
           <p>
