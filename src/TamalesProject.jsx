@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { 
   ArrowLeft, ArrowRight, ShoppingBag, Search, Code, 
@@ -11,33 +11,8 @@ import useGoBack from './useGoBack';
 export default function TamalesProject() {
   const goBack = useGoBack();
   
-  // --- CURSOR LOGIC ---
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isHoveringLink, setIsHoveringLink] = useState(false);
-
   useEffect(() => {
     window.scrollTo(0, 0);
-
-    const updateMousePosition = (e) => setMousePosition({ x: e.clientX, y: e.clientY });
-    
-    const handleMouseOver = (e) => {
-        const tagName = e.target.tagName.toLowerCase();
-        const isClickable = 
-            tagName === 'a' || 
-            tagName === 'button' || 
-            e.target.closest('a') || 
-            e.target.closest('button') ||
-            e.target.closest('.group'); 
-        setIsHoveringLink(isClickable);
-    };
-
-    window.addEventListener('mousemove', updateMousePosition);
-    window.addEventListener('mouseover', handleMouseOver);
-
-    return () => {
-        window.removeEventListener('mousemove', updateMousePosition);
-        window.removeEventListener('mouseover', handleMouseOver);
-    };
   }, []);
 
   // --- ANIMATION VARIANTS ---
@@ -65,19 +40,8 @@ export default function TamalesProject() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white p-6 md:p-12 selection:bg-lime-400 selection:text-black cursor-none overflow-x-hidden">
+    <div className="min-h-screen bg-zinc-950 text-white p-6 md:p-12 selection:bg-lime-400 selection:text-black overflow-x-hidden">
       
-      {/* CUSTOM CURSOR */}
-      <motion.div
-        className="fixed top-0 left-0 w-4 h-4 bg-white rounded-full pointer-events-none z-[9999] mix-blend-difference hidden md:block"
-        animate={{
-            x: mousePosition.x - 8,
-            y: mousePosition.y - 8,
-            scale: isHoveringLink ? 2.5 : 1,
-        }}
-        transition={{ ease: "backOut", duration: 0.15 }}
-      />
-
       {/* TOP NAV */}
       <button 
         onClick={() => goBack()} 
