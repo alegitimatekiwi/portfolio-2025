@@ -97,9 +97,11 @@ const Part = ({ title, first, children }) => (
   </section>
 );
 
-const TextLink = ({ href, children }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-base font-medium text-[#b4b1d6] underline decoration-[#655e9f] underline-offset-4 transition-colors hover:text-white" style={grotesk}>
-    {children}<ArrowUpRight size={16} aria-hidden="true" />
+// Outlined button that fills with lavender and nudges its arrow on hover.
+const LinkButton = ({ href, children }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 rounded-full border border-[#b4b1d6] py-2.5 pl-5 pr-4 text-base font-medium text-[#b4b1d6] outline-none transition-colors duration-300 hover:bg-[#b4b1d6] hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-white" style={grotesk}>
+    {children}
+    <ArrowUpRight size={18} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
   </a>
 );
 
@@ -127,7 +129,7 @@ export default function HipocampusProject() {
           <div className="text-sm leading-relaxed md:text-right lg:text-base">
             <p className="font-medium text-white" style={grotesk}>Analytics &amp; Operations Intern</p>
             <p>With the Miller Center for Global Impact</p>
-            <p className="text-zinc-400">July 2025 - Dec 2025, Santa Clara, CA</p>
+            <p className="text-zinc-400">July 2025 - Sept 2025, Santa Clara, CA</p>
           </div>
         </header>
 
@@ -170,9 +172,9 @@ export default function HipocampusProject() {
             Their educators regularly check how each child is developing, but recording, analyzing and reporting it was all
             done by hand. My job was to help them show their impact, and to make the process easier.
           </p>
-          <div className="flex flex-wrap gap-x-8 gap-y-3">
-            <TextLink href="https://millercenterglobal.org/">Visit the Miller Center</TextLink>
-            <TextLink href="https://www.hipocampus.mx">Visit Hipocampus</TextLink>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <LinkButton href="https://millercenterglobal.org/">Visit the Miller Center</LinkButton>
+            <LinkButton href="https://www.hipocampus.mx">Visit Hipocampus</LinkButton>
           </div>
         </Part>
         <Part title="Hearing their stories">
@@ -199,10 +201,18 @@ export default function HipocampusProject() {
         <section className="border-t border-zinc-700 py-10 md:py-14">
           <div className="grid gap-4 md:grid-cols-[1fr_1.7fr] md:gap-12">
             <h2 className="text-3xl font-bold uppercase leading-tight tracking-tighter text-white md:text-4xl" style={oswald}>What we found</h2>
-            <p className="max-w-2xl text-base leading-relaxed text-zinc-300 md:text-lg md:leading-relaxed">
+            <div className="max-w-2xl space-y-4">
+              <p className="text-base leading-relaxed text-zinc-300 md:text-lg md:leading-relaxed">
               Another intern and I put everything together in the 2024-25 impact report. Of the children who started below the standard for their
               age, more than half had reached it by their latest evaluation, in all five areas.
-            </p>
+              </p>
+              <div className="pt-2">
+                <LinkButton href="https://www.canva.com/design/DAGwiSODb8c/4HtFJNsLLGgoSUm07ZGx8g/view">View the impact report</LinkButton>
+                <p className="mt-3 text-balance text-sm leading-relaxed text-zinc-400">
+                  This is a snapshot of what we shared with the founder. The founder&rsquo;s note was left for their team to fill in.
+                </p>
+              </div>
+            </div>
           </div>
           <figure className="mt-8 md:mt-10">
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-zinc-300">
@@ -233,16 +243,16 @@ export default function HipocampusProject() {
 
         <Part title="Making it easier">
           <p>
-            In the fall, I worked on stopping the errors where they start, so I built a prototype app for recording evaluations. I compared different platforms and chose Google AppSheet, because it works offline for centers in rural areas.
+            I also wanted to stop the errors where they start, so I built a prototype app for recording evaluations. I compared different platforms and chose Google AppSheet, because it works offline for centers in rural areas.
           </p>
           <p>It was projected to cut manual intake time by 50%.</p>
           <p>
             I also brought the same problem to my database class, where our group designed a database modeled on Hipocampus&rsquo;s
             records and wrote SQL queries to show how it could be used.
           </p>
-          <div className="flex flex-wrap gap-x-8 gap-y-3">
-            <TextLink href="/omis105.pdf">Read the class report</TextLink>
-            <TextLink href="https://docs.google.com/spreadsheets/d/1SVG-ee6_uaIEoLlg31zDoT-c9R3mgYb6gt_PayOvWRI/edit?usp=sharing">See the data dictionary</TextLink>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <LinkButton href="/omis105.pdf">Read the class report</LinkButton>
+            <LinkButton href="https://docs.google.com/spreadsheets/d/1SVG-ee6_uaIEoLlg31zDoT-c9R3mgYb6gt_PayOvWRI/edit?usp=sharing">See the data dictionary</LinkButton>
           </div>
         </Part>
         <div className="pb-10 md:pb-14">
@@ -276,8 +286,8 @@ export default function HipocampusProject() {
           <div>
             <h2 className="text-3xl font-bold uppercase leading-tight tracking-tighter text-white md:text-4xl" style={oswald}>Final presentation</h2>
             <p className="mt-4 text-base leading-relaxed text-zinc-300 md:text-lg md:leading-relaxed">
-              I shared my work with the Miller Center in December 2025. It&rsquo;s about 12 minutes, so you can click a time to
-              jump to that part.
+              I shared my work with the Miller Center in December 2025, with a few features I added after the internship. Feel free
+              to click on a timestamp to jump to each section!
             </p>
           </div>
           <video ref={video} className="aspect-video w-full scroll-mt-6 rounded-2xl bg-zinc-900 object-cover lg:row-span-2" controls preload="none" poster="/work/hipocampus/presentation.jpg">

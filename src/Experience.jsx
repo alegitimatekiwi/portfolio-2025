@@ -33,7 +33,7 @@ const internships = [
   {
     org: "Hipocampus, with the Miller Center",
     role: "Analytics & Operations Intern",
-    period: "July 2025 - Dec 2025",
+    period: "July 2025 - Sept 2025",
     location: "Santa Clara, CA",
     result: "Cleaned and merged 1,610 evaluation records with 7 years of attendance data, and built an intake prototype projected to cut manual time by 50%.",
     image: "/work/hipocover.jpg",
