@@ -11,14 +11,14 @@ import { ArrowRight, LayoutDashboard, LayoutGrid } from "lucide-react";
 */
 const projects = [
   {
-    title: "Brand Strategies",
-    category: "Website Building",
-    description: "Business optimization for Irving's Chicken Tamales Sole Proprietorship.",
-    images: ["/work/irving1.jpg", "/work/tamale.jpg", "/work/tamales.jpg"],
-    link: "/projects/tamales",
+    title: "Econometrics in R & Stata",
+    category: "Research",
+    description: "Regression studies on minimum wage and employment, sporting events and crime, and gender equality in Africa.",
+    images: ["/work/econometrics.jpg"],
+    link: "/projects/econometrics",
   },
   {
-    title: "Project Managing",
+    title: "GetVirtual Client Work",
     category: "Social Media",
     description: "Strategizing for RealSeq BioTech and Hale.Nani.Kai Vacation Rental.",
     images: ["/work/getvirtual.jpg", "/work/beatthelock.jpg"],
@@ -32,11 +32,11 @@ const projects = [
     link: "/projects/scu-content",
   },
   {
-    title: "Econometric Projects & Reports",
-    category: "Research",
-    description: "Impact of minimum wage, sporting events and crime rates, gender equality in Africa etc.",
-    images: ["/work/econometrics.jpg"],
-    link: "/projects/econometrics",
+    title: "Chiken's Tamales",
+    category: "Website Building",
+    description: "A website, photos and a new kitchen for a San Jose tamale stand.",
+    images: ["/work/irving1.jpg", "/work/tamale.jpg", "/work/tamales.jpg"],
+    link: "/projects/tamales",
   },
   {
     title: "T-Shirt Startup",

@@ -6,7 +6,7 @@ const EMAIL = "elaine.zhang.ly@gmail.com";
 const grotesk = { fontFamily: "'Space Grotesk', sans-serif" };
 
 const links = [
-  { label: "LinkedIn", detail: "elainezhang2027", href: "https://www.linkedin.com/in/elainezhang2027" },
+  { label: "LinkedIn", detail: "elainezhangly", href: "https://www.linkedin.com/in/elainezhangly" },
   { label: "Resume", detail: "PDF", href: "/resume.pdf" },
   { label: "GitHub", detail: "alegitimatekiwi", href: "https://github.com/alegitimatekiwi?tab=repositories" },
   { label: "Photography", detail: "ezhang2.myportfolio.com", href: "https://ezhang2.myportfolio.com/" },
@@ -29,9 +29,9 @@ export default function Contact() {
   return (
     <div className="grid gap-12 md:grid-cols-2 md:gap-20" style={grotesk}>
       <div>
-        <h3 className="text-5xl font-medium leading-none tracking-tight text-white md:text-7xl">
+        <h2 className="text-5xl font-bold uppercase leading-none tracking-tighter text-white md:text-7xl" style={{ fontFamily: "'Oswald', sans-serif" }}>
           Let's connect<span className="text-lime-400">.</span>
-        </h3>
+        </h2>
         <p className="mt-6 max-w-md text-lg leading-relaxed text-zinc-300">
           I'd love to talk about new opportunities, collaborations, or just technology and entrepreneurship.
         </p>

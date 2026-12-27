@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react"; 
 import { Routes, Route, Link } from "react-router-dom"; 
 
 // --- PROJECT PAGE IMPORTS ---
@@ -16,30 +15,45 @@ import Hero from "./Hero";
 import SiteNav from "./SiteNav";
 import Contact from "./Contact";
 import Experience from "./Experience";
+import Memberships from "./Memberships";
+import BeyondWork from "./BeyondWork";
 import CustomCursor from "./CustomCursor";
 import ProjectMosaic from "./ProjectMosaic";
 import IntroLoader, { shouldPlayIntro } from "./IntroLoader";
 
 /* =============================================================================
-  SECTION TITLE COMPONENT
+  SECTION HEADING AND DIVIDER
+  Every section opens the same way: lime dash, then heading, on one left edge.
   =============================================================================
 */
-const SectionTitle = ({ title }) => (
-  <motion.div 
-    initial={{ opacity: 0, y: 20 }}
+const SectionHeading = ({ label, children }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 30 }}
     whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.5 }}
-    className="flex items-center md:justify-center mb-8 md:mb-12 mt-4"
+    viewport={{ once: true, amount: 0.3 }}
+    transition={{ duration: 0.5, ease: "easeOut" }}
   >
-    <h4
-      className="text-3xl md:text-4xl font-semibold tracking-tight text-white text-center"
-      style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-    >
-      {title}
-    </h4>
+    {label && <p className="mb-2 text-lg font-medium text-lime-400" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{label}</p>}
+    <h2 className="text-4xl font-bold uppercase tracking-tighter text-white md:text-5xl" style={{ fontFamily: "'Oswald', sans-serif" }}>{children}</h2>
   </motion.div>
 );
+
+const Divider = () => (
+  <div aria-hidden="true" className="px-6 pb-8 pt-14 md:pb-10 md:pt-20">
+    <div className="mx-auto max-w-7xl"><div className="h-1 w-16 rounded-full bg-lime-400" /></div>
+  </div>
+);
+
+// Menu links glide to their section instead of jumping.
+const glide = (e) => {
+  const id = e.target.closest?.('a[href^="#"]')?.getAttribute("href").slice(1);
+  const section = id && document.getElementById(id);
+  if (!section || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  section.scrollIntoView({ behavior: still ? "auto" : "smooth" });
+  window.history.replaceState(window.history.state, "", `#${id}`);
+};
 
 /* =============================================================================
   SUBTITLE COMPONENT
@@ -56,29 +70,6 @@ const Subtitle = ({ children, className = "" }) => (
 );
 
 /* =============================================================================
-  INTEREST CARD COMPONENT
-  =============================================================================
-*/
-const InterestCard = ({ name, image }) => (
-  <motion.div 
-    initial={{ opacity: 0, scale: 0.9 }}
-    whileInView={{ opacity: 1, scale: 1 }}
-    whileHover={{ y: -5 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.4 }}
-    className="group relative overflow-hidden rounded-2xl aspect-square max-md:last:col-span-2 max-md:last:aspect-[2/1]"
-  >
-    <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors z-10" />
-    <img src={image} alt={name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
-    <div className="absolute bottom-4 left-4 z-20">
-      <h3 className="text-lg md:text-xl font-bold text-white uppercase tracking-wider" style={{ fontFamily: "'Oswald', sans-serif" }}>
-        {name}
-      </h3>
-    </div>
-  </motion.div>
-);
-
-/* =============================================================================
   HOME PAGE COMPONENT
   =============================================================================
 */
@@ -91,14 +82,11 @@ function Home() {
   };
 
   return (
-    <div className="relative min-h-screen bg-zinc-950 text-white selection:bg-lime-400 selection:text-black overflow-x-clip w-full">
+    <div onClick={glide} className="relative min-h-screen bg-zinc-950 text-white selection:bg-lime-400 selection:text-black overflow-x-clip w-full">
 
       {showIntro && <IntroLoader />}
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap');
         
         /* 1. HIDE SCROLLBARS */
         ::-webkit-scrollbar { display: none; }
@@ -118,13 +106,11 @@ function Home() {
 
       <Hero />
 
-      <div className="flex px-6 md:justify-center pb-8 pt-2 md:py-8">
-          <div className="w-16 h-1 bg-lime-400 rounded-full"></div>
-      </div>
+      <Divider />
 
       {/* ABOUT SECTION */}
-      <section id="about" className="scroll-mt-16 relative z-10 flex items-center justify-center px-6 py-6 md:py-12">
-        <div className="max-w-6xl w-full flex flex-col md:flex-row gap-8 md:gap-10 lg:gap-16 items-start">
+      <section id="about" className="scroll-mt-28 relative z-10 px-6">
+        <div className="max-w-7xl mx-auto w-full flex flex-col md:flex-row gap-8 md:gap-10 lg:gap-16 items-start">
             
             <div className="hidden md:flex md:w-56 lg:w-80 flex-col gap-8 shrink-0 relative md:sticky md:top-32">
                 <div className="flex flex-col gap-4">
@@ -140,42 +126,11 @@ function Home() {
                     </motion.div>
                 </div>
 
-                <motion.div 
-                    initial={{ opacity: 0 }} 
-                    whileInView={{ opacity: 1 }} viewport={{ once: true }}
-                >
-                    <Subtitle>Involvements</Subtitle>
-                    <ul className="text-zinc-400 text-sm space-y-2 mb-6 mt-2">
-                        <li className="flex items-start gap-2"><div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0"/>Undergraduate Student Ambassador</li>
-                        <li className="flex items-start gap-2"><div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0"/>BUSN70 (Lead TA)</li>
-                        <li className="flex items-start gap-2"><div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0"/>Miller Center Data Intern</li>
-                        <li className="flex items-start gap-2"><div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0"/>SCU INFORMS (President)</li>
-                        <li className="flex items-start gap-2"><div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0"/>Redwood Yearbook (Managing Editor)</li>
-                        <li className="flex items-start gap-2"><div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0"/>The Santa Clara (Photographer)</li>
-                        <li className="flex items-start gap-2"><div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0"/>IS Network (Dir. Marketing)</li>
-                        <li className="flex items-start gap-2"><div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0"/>GetVirtual (Project Manager)</li>
-                    </ul>
-                    <motion.a 
-                      href="#experiences" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-                      className="inline-flex items-center gap-2 bg-lime-400 px-6 py-3 text-xs font-bold uppercase tracking-widest text-black rounded-full pointer-events-auto"
-                    >
-                      Read More <ArrowRight size={14} />
-                    </motion.a>
-                </motion.div>
             </div>
 
             <div className="flex-1 space-y-8 w-full">
                 
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                >
-                    <h2 className="text-lime-400 font-serif italic text-xl mb-2">About Me.</h2>
-                    <h3 className="text-4xl md:text-5xl font-bold uppercase tracking-tighter text-white" style={{ fontFamily: "'Oswald', sans-serif" }}>
-                        The story behind the numbers.
-                    </h3>
-                </motion.div>
+                <SectionHeading label="About me">The story behind the numbers.</SectionHeading>
 
                 <motion.div 
                     variants={bodyTextAnim}
@@ -199,11 +154,11 @@ function Home() {
                                 <div>
                                     <div className="flex gap-2">
                                         <strong className="text-white shrink-0">Major:</strong>
-                                        <span>Accounting Information Systems & <br />Economics (Data Analysis)</span>
+                                        <span>Accounting Information Systems and Economics (Data Analysis)</span>
                                     </div>
 
                                     <p className="mt-3">
-                                        <strong className="text-white">Minors:</strong> 
+                                        <strong className="text-white">Minor:</strong> 
                                         <span> Japanese Studies</span>
                                     </p>
                                     
@@ -239,7 +194,7 @@ function Home() {
 
                         <motion.div variants={bodyTextAnim} initial="hidden" whileInView="visible" viewport={{ once: true }}>
                             <Subtitle>Relevant Coursework</Subtitle>
-                            <div className="text-zinc-400 text-sm lg:text-xs space-y-4  pl-0 md:pl-0">
+                            <div className="text-zinc-400 text-sm space-y-4">
                                 <div>
                                     <p className="text-white font-medium italic text-sm mb-1">Data Architecture & Informatics</p>
                                     <ul className="space-y-1 list-none">
@@ -270,80 +225,48 @@ function Home() {
         </div>
       </section>
 
-      {/* SEPARATOR BETWEEN ABOUT AND PROJECTS */}
-      <div className="flex px-6 md:justify-center pb-4 pt-2 md:pb-4 md:pt-4">
-          <div className="w-16 h-1 bg-lime-400 rounded-full"></div>
-      </div>
-
-      {/* PROJECTS SECTION */}
-      <section id="projects" className="relative z-10 lg:min-h-screen px-6 pt-0 pb-12 md:pb-12 flex flex-col justify-start lg:justify-center scroll-mt-32">
-        <div className="w-full max-w-7xl mx-auto">
-          <ProjectMosaic
-            heading={
-              <div>
-                <h2 className="text-lime-400 font-serif italic text-xl mb-2">My Work.</h2>
-            <h3 className="text-4xl md:text-5xl font-bold uppercase tracking-tighter text-white" style={{ fontFamily: "'Oswald', sans-serif" }}>
-                Projects.
-            </h3>
-              </div>
-            }
-          />
-        </div>
-      </section>
-
-      {/* SEPARATOR BETWEEN PROJECTS AND EXPERIENCES */}
-      <div className="flex px-6 md:justify-center pb-4 pt-2 md:pb-8 md:pt-4">
-          <div className="w-16 h-1 bg-lime-400 rounded-full"></div>
-      </div>
+      <Divider />
 
       {/* EXPERIENCES SECTION */}
-      <section id="experiences" className="scroll-mt-10 relative z-10 lg:min-h-screen px-6 py-12 flex flex-col justify-start lg:justify-center border-t-0 border-zinc-800/50">
+      <section id="experiences" className="scroll-mt-28 relative z-10 px-6">
         <div className="max-w-7xl w-full mx-auto">
-            <motion.div 
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                className="mb-12"
-            >
-                <h2 className="text-lime-400 font-serif italic text-xl mb-2">My Journey.</h2>
-                <h3 className="text-4xl md:text-5xl font-bold uppercase tracking-tighter text-white" style={{ fontFamily: "'Oswald', sans-serif" }}>
-                    Experience & Leadership.
-                </h3>
-            </motion.div>
+            <div className="mb-8 md:mb-10"><SectionHeading>Experience &amp; Leadership.</SectionHeading></div>
 
             <Experience />
         </div>
       </section>
 
-      {/* SEPARATOR BETWEEN EXPERIENCES AND INTERESTS */}
-      <div className="flex px-6 md:justify-center pb-4 pt-2 md:pb-8 md:pt-4">
-          <div className="w-16 h-1 bg-lime-400 rounded-full"></div>
-      </div>
-
-      {/* INTERESTS SECTION */}
-      <section id="interests" className="scroll-mt-24 relative z-10 lg:min-h-screen px-6 pb-12 pt-0 md:pb-12 flex flex-col justify-start lg:justify-center border-t-0 border-zinc-800/50">
-        <div className="max-w-6xl w-full mx-auto">
-            <SectionTitle title="Beyond Work" />
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
-                <InterestCard name="Technology & AI" image="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=2670&auto=format&fit=crop" />
-                <InterestCard name="Photography" image="/hobby2.jpg" />
-                <InterestCard name="Travel" image="/hobby3.jpg" />
-                <InterestCard name="Digital Art" image="https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?q=80&w=2670&auto=format&fit=crop" />
-                <InterestCard name="Piano" image="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?q=80&w=2670&auto=format&fit=crop" />
-                <InterestCard name="Anime" image="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?q=80&w=2670&auto=format&fit=crop" />
-                <InterestCard name="Building Websites" image="https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=2664&auto=format&fit=crop" />
-            </div>
+      {/* MEMBERSHIPS SECTION */}
+      <section id="programs" className="scroll-mt-28 relative z-10 px-6 pt-16 md:pt-20">
+        <div className="max-w-7xl w-full mx-auto">
+            <Memberships />
         </div>
       </section>
 
-      {/* SEPARATOR BETWEEN INTERESTS AND CONTACT */}
-      <div className="flex px-6 md:justify-center pb-4 pt-0 md:pb-8 md:pt-0">
-          <div className="w-16 h-1 bg-lime-400 rounded-full"></div>
-      </div>
+      <Divider />
+
+      {/* PROJECTS SECTION */}
+      <section id="projects" className="scroll-mt-28 relative z-10 px-6">
+        <div className="w-full max-w-7xl mx-auto">
+          <ProjectMosaic heading={<SectionHeading>Projects.</SectionHeading>} />
+        </div>
+      </section>
+
+      <Divider />
+
+      {/* INTERESTS SECTION */}
+      <section id="interests" className="scroll-mt-28 relative z-10 px-6">
+        <div className="max-w-7xl w-full mx-auto">
+            <div className="mb-8 md:mb-10"><SectionHeading>Beyond Work.</SectionHeading></div>
+            <BeyondWork />
+        </div>
+      </section>
+
+      <Divider />
 
      {/* CONTACT SECTION */}
-      <section id="contact" className="scroll-mt-28 relative z-10 px-6 pt-12 pb-24 flex flex-col justify-center items-center border-t-0 border-zinc-800/50">
-        <div className="w-full max-w-7xl">
+      <section id="contact" className="scroll-mt-28 relative z-10 px-6 pb-24">
+        <div className="mx-auto w-full max-w-7xl">
             <Contact />
         </div>
       </section>

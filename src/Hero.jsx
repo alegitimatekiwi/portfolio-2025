@@ -13,7 +13,7 @@ const grotesk = { fontFamily: "'Space Grotesk', sans-serif" };
 const photos = ["/ezheadshot.jpg", "/hobby1.jpg", "/hobby2.jpg", "/hobby3.jpg"];
 
 const links = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/elainezhang2027", Icon: Linkedin },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/elainezhangly", Icon: Linkedin },
   { label: "GitHub", href: "https://github.com/alegitimatekiwi?tab=repositories", Icon: Github },
   { label: "Photography", href: "https://ezhang2.myportfolio.com/", Icon: Camera },
 ];
