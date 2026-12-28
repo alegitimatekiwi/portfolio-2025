@@ -143,7 +143,7 @@ function Home() {
                     <div className="mb-6 max-w-3xl space-y-4 text-pretty text-base leading-relaxed text-zinc-300 lg:text-lg lg:leading-relaxed">
                         <p>Whether behind a camera, leading a tour, or deep in a dataset, I&rsquo;m always looking for the story. I love meeting new people, seeing things for myself, and finding new ways to share my findings!</p>
                         <p>Having only viewed the website before coming to Santa Clara, I became a tour guide to learn more about the community. Eventually I asked if I could help other families who can&rsquo;t visit to see it too, and that became the university&rsquo;s WeChat channel.</p>
-                        <p>What about things I can&rsquo;t do in person? There&rsquo;s always a way :) For a research project on sports and crime, I had to know which bars in California were active during the game. The license records had dates, but I wanted to be sure, so I looked up each bar in my sample on old Google Street View photos. (One was blocked by a train.)</p>
+                        <p>What about things I can&rsquo;t verify in person? There&rsquo;s always a way :) For a research project on sports and crime, I had to know which bars in California were active during the game. The license records had dates, but I wanted to be sure, so I looked up each bar in my sample on old Google Street View photos. (One was blocked by a train.)</p>
                     </div>
                 </motion.div>
                 
