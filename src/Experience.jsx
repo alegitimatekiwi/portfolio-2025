@@ -47,11 +47,12 @@ const internships = [
     period: "June 2024 - July 2024",
     location: "Sydney, Australia",
     result: "Segmented 5,000+ users in the CRM and helped streamline onboarding.",
-    image: "/work/teamlinkcover.jpg",
+    image: "/work/teamlink/awards.jpg",
+    alt: "Elaine and the TeamLink team holding funny signs at the 2024 Proptech Awards",
+    position: "object-[50%_75%]",
     link: "/internships/teamlink",
     hover: "group-hover:bg-[#8cc4c4]",
     span: "md:col-span-6",
-    compact: true,
   },
   {
     org: "Crocs Asia",
@@ -62,7 +63,6 @@ const internships = [
     image: "/work/crocscover.jpg",
     link: "/internships/crocs",
     span: "md:col-span-6",
-    compact: true,
   },
 ];
 
@@ -116,10 +116,10 @@ const reveal = {
 };
 
 function FeaturedCard({ item }) {
-  const { org, role, period, location, result, image, alt = "", position = "", hover = "group-hover:bg-lime-400", name, link, span, compact } = item;
+  const { org, role, period, location, result, image, alt = "", position = "", hover = "group-hover:bg-lime-400", name, link, span } = item;
   const body = (
     <>
-      <div className={`relative flex-none overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 ${compact ? "h-44 md:h-52" : "h-52 md:h-72"}`}>
+      <div className="relative h-56 flex-none overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 sm:h-80 md:h-64 lg:h-[22rem]">
         {image ? (
           <img src={image} alt={alt} loading="lazy" className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] ${position}`} />
         ) : (

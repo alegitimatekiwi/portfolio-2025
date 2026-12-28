@@ -101,6 +101,41 @@ const Route = () => {
   );
 };
 
+const lessons = [
+  { title: "I thought it was After Effects. It was Canva.", text: "My coworker made this super cool video with a floating laptop opening up, and I was so sure they had learned some fancy software. It was just Canva\u2019s built-in animations! You don\u2019t always need fancy tools to make fancy things." },
+  { title: "I thought being good at school meant being good at work.", text: "Not automatically! At school, you get so much praise for a good presentation. At work, sometimes you finish a project and it never launches, but I still learned a lot from doing it." },
+  { title: "The other interns had the coolest stories.", text: "They had done everything from bartending to fixing airplanes. It made me want to try different industries too, and I think customer service experience is so valuable! Our manager also made us coffee and had lunch with us, so the office really felt like a big family." },
+  { title: "ARGUS certification", text: "After Sydney, I spent 50+ hours on self-study and got certified in ARGUS Enterprise, to better understand the financial side of commercial real estate.", last: true },
+];
+
+// A dotted trail wanders from pin to pin, like directions on a map. Every other
+// pin sits a little to the right, and the dots appear as you scroll.
+const Lessons = () => {
+  const still = useReducedMotion();
+  const walk = { hidden: { clipPath: "inset(-4px -60px 100% -60px)" }, shown: { clipPath: "inset(-4px -60px -4px -60px)", transition: { duration: 1.4, ease: "easeInOut" } } };
+  return (
+    <section className="border-t border-zinc-700 py-10 md:py-14">
+      <h2 className="text-3xl font-bold uppercase leading-tight tracking-tighter text-white md:text-4xl" style={oswald}>What I learned</h2>
+      <ol className="mt-10 md:mt-14">
+        {lessons.map(({ title, text, last }, i) => (
+          <motion.li key={title} initial={still ? false : "hidden"} whileInView="shown" viewport={{ once: true, amount: 0.4 }} className={`relative flex gap-6 md:gap-12 ${i % 2 ? "pl-4 md:pl-12" : ""} ${last ? "" : "pb-12 md:pb-14"}`}>
+            {!last && (
+              <motion.svg variants={walk} viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute bottom-1 left-4 top-[3.1rem] h-[calc(100%-3.35rem)] w-4 overflow-visible md:left-5 md:top-[3.9rem] md:h-[calc(100%-4.15rem)] md:w-12" aria-hidden="true">
+                <path d={i % 2 ? "M100 0 C160 40 -60 55 0 100" : "M0 0 C-60 40 160 55 100 100"} fill="none" stroke="#8cc4c4" strokeWidth="4" strokeLinecap="round" strokeDasharray="0.1 11" vectorEffect="non-scaling-stroke" />
+              </motion.svg>
+            )}
+            <svg viewBox="0 0 40 56" className={`relative h-11 w-auto shrink-0 md:h-14 ${last ? "fill-[#f0a582]" : "fill-white"}`} aria-hidden="true"><path d={pinPath.split(" M20 12")[0]} /><circle cx="20" cy="20" r="8" fill="#121414" /></svg>
+            <div className="max-w-3xl">
+              <h3 className={`text-pretty text-xl font-medium leading-snug md:text-2xl md:leading-snug ${last ? "text-[#f0a582]" : "text-white"}`} style={grotesk}>{title}</h3>
+              <p className="mt-2 text-base leading-relaxed text-zinc-300 md:text-lg md:leading-relaxed">{text}</p>
+            </div>
+          </motion.li>
+        ))}
+      </ol>
+    </section>
+  );
+};
+
 export default function TeamLinkProject() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
@@ -121,7 +156,7 @@ export default function TeamLinkProject() {
         <div className="grid grid-cols-1 gap-10 pb-12 md:grid-cols-[1.25fr_1fr] md:gap-12 md:pb-16">
           <div className="order-last flex flex-col justify-between gap-12 md:order-first">
             <p className="text-pretty text-2xl font-medium leading-snug tracking-tight text-white lg:text-4xl lg:leading-snug" style={grotesk}>
-              I spent a summer in Sydney helping a property startup understand its users, and photographing one of its biggest events.
+              I spent a summer in Sydney mapping out how people use a property platform, and photographing one of its biggest events.
             </p>
             <dl className="grid grid-cols-2 gap-x-6 gap-y-8">
               {numbers.map(({ value, label }) => (
@@ -137,51 +172,50 @@ export default function TeamLinkProject() {
 
         <Part title="The task">
           <p>
-            TeamLink is a proptech (property technology) startup, and part of the project marketing agency HOME789. Their platform connects developers, agents and clients for
-            off-the-plan properties, which are homes sold before they&rsquo;re built.
+            TeamLink is a proptech (property technology) startup, and part of the project marketing agency HOME789. In their words,
+            they &ldquo;connect developers, agents and clients in real-time, all in one platform.&rdquo;
           </p>
           <p>
-            I was only there for 5 weeks, but it was a special opportunity to go beyond traditional marketing campaigns and see
-            the strategy behind them.
+            My 5 weeks at TeamLink were a special opportunity to work beyond traditional marketing campaigns, and really see the
+            branding strategy behind them.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <LinkButton href="https://www.teamlink.com.au/">Visit TeamLink</LinkButton>
             <LinkButton href="https://www.instagram.com/teamlink.au/">See their Instagram</LinkButton>
+            <LinkButton href="https://www.linkedin.com/posts/elainezhang2027_teamlink-proptech-marketingintern-activity-7244203186608074752--q-b">My LinkedIn post</LinkButton>
           </div>
         </Part>
-        <Part title="Understanding the users">
+        <Part title="Mapping the user experience">
           <p>
-            With the Data &amp; AI team, I helped segment 5,000+ users in Brevo based on what they had bought before, so the
-            emails they got were more relevant to them.
+            I worked with our UI/UX team to build a process map of the TeamLink platform. We mapped out how everything connects, and I suggested missing links that could make the experience better. I also made customer journey maps for both buyers and developers.
           </p>
           <p>
-            I also created social media posts and email campaigns, and researched competitors, including 10 CGI companies, to help
-            improve the marketing services for property developers.
-          </p>
-        </Part>
-        <Part title="Mapping the journey">
-          <p>
-            With the UI/UX team, I helped map out how developers, agencies and clients all fit together on the platform.
-          </p>
-          <p>
-            It helped me realize that it&rsquo;s not only important to see what&rsquo;s in the process, but also to find the
-            gaps and make the experience better.
+            When you&rsquo;re new to an industry, it&rsquo;s important to see what&rsquo;s in the process, but it&rsquo;s also super crucial to see what&rsquo;s not there yet, and how we can include it to make things better.
           </p>
         </Part>
         <Route />
-        <Part title="Getting people started">
+        <Part title="Understanding the users">
           <p>
-            There wasn&rsquo;t one place to find all the access you needed when you joined, so I compiled everything into an
-            onboarding doc.
+            We were working on moving from Brevo to Klaviyo, so I helped our Data Analytics and AI team clean and segment data for 5,000+ customers based on past purchases, for more targeted email campaigns.
           </p>
           <p>
-            I also helped a little with the Data and UI/UX teams&rsquo; guides for new users. They used Scribe, which records
-            your clicks and turns them into step-by-step instructions.
+            I also built email campaigns in Brevo and drafted posts for Xiaohongshu. For a new marketing project, I compared 10 CGI companies by looking at what they offered and emailing them for quotes.
+          </p>
+        </Part>
+        <Part title="Getting people started">
+          <p>
+            There wasn&rsquo;t one place to find all the access you needed, so I put the platforms and everything I&rsquo;d learned into an onboarding doc for future interns.
+          </p>
+          <p>
+            I also helped a little with the Data and UI/UX teams&rsquo; guides for new users. They used Scribe, which records your clicks and turns them into step-by-step instructions.
           </p>
         </Part>
         <Part title="Behind the camera">
           <p>
-            I was so honored to be the official photographer for TeamLink&rsquo;s Marquet &amp; Mary Agent Day, with over 250 agents! I also helped with the prep work and setup, so I got to see an event come together from start to finish.
+            I had the honor of being the photographer for TeamLink&rsquo;s Marquet &amp; Mary Agent Day, with over 250 agents! I also helped with the prep and setup, so I got a close-up view of an event from start to finish.
+          </p>
+          <p>
+            Listening to everyone talk about connection and collaboration that day, I finally understood that a big part of what makes TeamLink special is HOME789&rsquo;s network.
           </p>
           <p>
             I also went to the Proptech Awards and met other companies in the field, which gave me a new appreciation for how
@@ -194,22 +228,14 @@ export default function TeamLinkProject() {
         </div>
         <Part title="From my manager">
           <blockquote className="text-pretty text-2xl font-medium leading-snug tracking-tight text-white lg:text-3xl lg:leading-snug" style={grotesk}>
-            &ldquo;Her professional work was extensively used in our marketing efforts.&rdquo;
+            &ldquo;Her ability to handle both creative and technical tasks with ease made her a vital team member.&rdquo;
           </blockquote>
-          <p className="text-base">Theo Adricula, Group Marketing Manager, on my Agent Day photos</p>
+          <p className="text-base">Theo Adricula, Group Marketing Manager</p>
           <div className="pt-2">
             <LinkButton href="https://www.linkedin.com/in/elainezhangly/details/recommendations/">LinkedIn recommendation</LinkButton>
           </div>
         </Part>
-        <Part title="After Sydney">
-          <p>
-            After the internship, I spent 50+ hours on self-study and earned my ARGUS Enterprise Certification, to better
-            understand the financial side of commercial real estate.
-          </p>
-          <div className="pt-2">
-            <LinkButton href="https://www.linkedin.com/posts/elainezhang2027_teamlink-proptech-marketingintern-activity-7244203186608074752--q-b">Read my LinkedIn post</LinkButton>
-          </div>
-        </Part>
+        <Lessons />
       </div>
     </main>
   );
