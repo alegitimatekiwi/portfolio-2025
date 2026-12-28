@@ -60,7 +60,7 @@ const impact = [
     text: [],
     list: [
       { name: "The Redwood, 17 staff", text: "Editors, designers, photographers and marketers working toward one print deadline." },
-      { name: "INFORMS, 10+ people", text: "A chapter I founded so business students could find their way into tech. We ran a datathon and a pitch competition with engineering." },
+      { name: "INFORMS, 10+ people", text: "A chapter I founded so business students could find their way into tech. We ran a datathon and a pitch competition with engineering.", to: "/campus/informs" },
       { name: "The Santa Clara, 5 photographers", text: "Three staff and two freelancers covering News, Scene and Sports, often within 24 hours." },
     ],
   },

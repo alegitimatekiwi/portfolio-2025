@@ -11,6 +11,7 @@ import SCUContentProject from "./SCUContentProject";
 import TShirtProject from "./TShirtProject";      
 import TeamLinkProject from "./TeamLinkProject"; 
 import CrocsProject from "./CrocsProject";
+import InformsProject from "./InformsProject";
 import EverpureInternship from "./EverpureInternship";
 import Hero from "./Hero";
 import SiteNav from "./SiteNav";
@@ -297,6 +298,7 @@ export default function App() {
         <Route path="/projects/tshirt" element={<TShirtProject />} />
         <Route path="/internships/everpure" element={<EverpureInternship />} />
         <Route path="/internships/crocs" element={<CrocsProject />} />
+        <Route path="/campus/informs" element={<InformsProject />} />
       </Routes>
     </>
   );

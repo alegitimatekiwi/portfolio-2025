@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ImpactStories from "./ImpactStories";
 
 /* =============================================================================
@@ -67,12 +67,10 @@ const internships = [
   },
 ];
 
-const stock = (id) => `https://images.unsplash.com/photo-${id}?q=80&w=500&auto=format&fit=crop`;
-
 // Each role is one line. Hovering it shows its photo and description beside the
 // list; without room or hover (phones, tablets) the description sits under the
-// role instead. The stock() images are placeholders:
-// replace them with your own photos from public/work.
+// role instead. A role without an `image` shows its `name` in large letters.
+// `link` opens a page on this site, `links` are small links to other sites.
 const groups = [
   {
     id: "admissions",
@@ -86,25 +84,25 @@ const groups = [
     id: "technology",
     title: "Technology",
     roles: [
-      { role: "Founder & President", org: "INFORMS at SCU", period: "March 2025 - Present", image: stock("1523240795612-9a054b0db644"), description: "Leads a team of 10+. Launched an undergraduate datathon and an engineering pitch competition." },
+      { role: "Founder & President", org: "INFORMS at SCU", period: "March 2025 - Present", image: "/work/informs/organizers.jpg", link: "/campus/informs", description: "Leads a team of 10+. Launched an undergraduate datathon and an engineering pitch competition." },
     ],
   },
   {
     id: "media",
     title: "Media & publications",
     roles: [
-      { role: "Managing Editor & Operations Manager", org: "The Redwood yearbook", period: "June 2024 - Present", image: stock("1544716278-ca5e3f4abd8c"), description: "Leads 17 staff and a $27,000 budget on a 78-spread book." },
-      { role: "Photo Editor", org: "The Santa Clara newspaper", period: "June 2025 - Present", image: stock("1516035069371-29a1b244cc32"), description: "Leads News, Scene and Sports coverage with 3 photographers and 2 freelancers on 24-hour turnarounds." },
+      { role: "Managing Editor & Operations Manager", org: "The Redwood yearbook", period: "June 2024 - Present", image: "/work/campus/redwood.jpg", links: [{ label: "Website", href: "https://www.scuredwood.com/" }, { label: "Instagram", href: "https://www.instagram.com/scuredwood/" }], description: "Leads 17 staff and a $27,000 budget on a 78-spread book." },
+      { role: "Photo Editor", org: "The Santa Clara newspaper", period: "June 2025 - Present", image: "/work/campus/graduation.jpg", links: [{ label: "My photo stories", href: "https://thesantaclara.org/author/elaine-zhang/" }, { label: "Some Goodbyes Take 50 Days", href: "https://thesantaclara.org/some-goodbyes-take-50-days/" }], description: "Leads News, Scene and Sports coverage with 3 photographers and 2 freelancers on 24-hour turnarounds." },
       // Add a `link` to the photos here when they are ready.
-      { role: "Photographer", org: "SCU Presents", period: "Feb 2026 - Present", image: stock("1501386761578-eac5c94b800a"), description: "Photographs theatre, dance and music performances for the university's performing arts center." },
+      { role: "Photographer", org: "SCU Presents", period: "Feb 2026 - Present", image: "/work/campus/stage.jpg", description: "Photographs theatre, dance and music performances for the university's performing arts center." },
     ],
   },
   {
     id: "mentoring",
     title: "Teaching & advising",
     roles: [
-      { role: "Lead Teaching Assistant", org: "BUSN 70, Leavey School", period: "Sept 2024 - Present", image: stock("1524178232363-1fb2b075b655"), description: "Trained 20+ TAs and rebuilt onboarding for a required course of 500+ students." },
-      { role: "Peer Career Consultant", org: "Leavey School of Business", period: "Sept 2026 - Present", image: stock("1573497019940-1c28c88b4f3e"), description: "Meets one-on-one with business students about career paths, industries and professional skills." },
+      { role: "Lead Teaching Assistant", org: "BUSN 70, Leavey School", period: "Sept 2024 - Present", name: "BUSN 70", description: "Trained 20+ TAs and rebuilt onboarding for a required course of 500+ students." },
+      { role: "Peer Career Consultant", org: "Leavey School of Business", period: "Sept 2026 - Present", name: "Leavey", description: "Meets one-on-one with business students about career paths, industries and professional skills." },
     ],
   },
 ];
@@ -156,7 +154,7 @@ function FeaturedCard({ item }) {
 }
 
 function RoleRow({ item, onActivate }) {
-  const { role, org, period, link, description } = item;
+  const { role, org, period, link, links, description } = item;
   const Row = link ? Link : "div";
   return (
     <li className="border-b border-white/10">
@@ -173,6 +171,15 @@ function RoleRow({ item, onActivate }) {
           {link && <ArrowRight size={16} />}
         </span>
         <span className="col-span-2 text-sm leading-relaxed text-zinc-400 md:col-span-4 lg:[@media(hover:hover)]:sr-only">{description}</span>
+        {links && (
+          <span className="col-span-2 flex flex-wrap gap-x-5 gap-y-1 pt-1 md:col-span-4">
+            {links.map(({ label, href }) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded py-0.5 text-sm text-lime-400 underline decoration-lime-400/40 underline-offset-4 outline-none hover:decoration-lime-400 focus-visible:ring-2 focus-visible:ring-lime-400">
+                {label} <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            ))}
+          </span>
+        )}
       </Row>
     </li>
   );
@@ -188,14 +195,16 @@ function PhotoPanel({ active }) {
     <div aria-hidden="true" className="hidden lg:block">
       <div className="sticky top-28">
         <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-zinc-900">
-          {allRoles.map((item) => (
-            <img
-              key={item.role + item.org}
-              src={item.image}
-              alt=""
-              className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-500 ease-out ${item === active ? "scale-100 opacity-100" : "scale-105 opacity-0"}`}
-            />
-          ))}
+          {allRoles.map((item) => {
+            const shown = `absolute inset-0 h-full w-full transition-[opacity,transform] duration-500 ease-out ${item === active ? "scale-100 opacity-100" : "scale-105 opacity-0"}`;
+            return item.image ? (
+              <img key={roleKey(item)} src={item.image} alt="" className={`${shown} object-cover`} />
+            ) : (
+              <div key={roleKey(item)} className={`${shown} flex items-end p-6`}>
+                <span className="text-5xl font-bold uppercase leading-none tracking-tighter text-lime-400" style={{ fontFamily: "'Oswald', sans-serif" }}>{item.name}</span>
+              </div>
+            );
+          })}
         </div>
         <p className="mt-4 text-lg font-medium leading-snug text-white" style={grotesk}>{active.role}</p>
         <p className="mt-1 text-sm leading-relaxed text-zinc-300">{active.description}</p>
