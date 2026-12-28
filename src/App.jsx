@@ -154,8 +154,8 @@ function Home() {
                             <div className="space-y-3 text-zinc-400 text-sm">
                                 <p className="text-lg text-white font-bold mb-1">Santa Clara University</p>
                                 <div>
-                                    <p className="font-medium text-white">Accounting Information Systems, BSC</p>
-                                    <p className="mt-3 font-medium text-white">Economics, BS (STEM)</p>
+                                    <p className="font-medium text-white">Accounting Information Systems, BSC (STEM)</p>
+                                    <p className="mt-3 font-medium text-white">Economics, BS</p>
                                     <p>Data Analysis Concentration</p>
 
                                     <p className="mt-3">

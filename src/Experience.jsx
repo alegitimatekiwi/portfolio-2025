@@ -60,8 +60,9 @@ const internships = [
     period: "July 2023 - Aug 2023",
     location: "Shanghai, China",
     result: "Processed 50+ purchase orders in SAP and wrote the team's onboarding guide.",
-    image: "/work/crocscover.jpg",
+    image: "/work/crocs/clogs.jpg",
     link: "/internships/crocs",
+    hover: "group-hover:bg-[#2fbf71]",
     span: "md:col-span-6",
   },
 ];
